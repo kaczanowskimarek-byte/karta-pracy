@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-MquRXSVHZwOmnPLoDH8TuR+j9XWKYcjsxhRLEjxIpMo='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-8gyEFpA4441YIvv9qJqaqn/Y0Yy57+taPz7COiCV1qQ='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -160,7 +160,7 @@ button{border-radius:12px}input,select,textarea{border-radius:10px;border-color:
   <div class="nav"><button id="prev" aria-label="Poprzedni miesiąc">◀</button><h2 id="mname"></h2><button id="next" aria-label="Następny miesiąc">▶</button></div>
   <div class="btns"><button id="bprint" class="main">Podgląd i druk</button><button id="bsave">Zapisz kopię</button><button id="bload">Wczytaj kopię</button><input id="file" type="file" accept=".json,application/json" hidden></div>
  </div>
-  <div class="stats" aria-live="off"><div class="a"><span>Do zapłaty w tym miesiącu</span><b id="hH"></b></div><div><span>Brutto</span><b id="hB"></b></div><div><span>Na rękę około</span><b id="hN"></b></div><div id="hD"><span>Brakuje na pasku</span><b id="hX"></b></div></div>
+  <div class="stats" aria-live="off"><div class="a"><span>Do zapłaty w tym miesiącu</span><b id="hH"></b></div><div><span>Brutto za godziny</span><b id="hB"></b></div><div id="hKd"><span>Zasiłek na dzieci</span><b id="hK"></b></div><div id="hOd"><span>Potrącenia około</span><b id="hO"></b></div><div><span>Na rękę około</span><b id="hN"></b></div><div id="hD"><span>Brakuje na pasku</span><b id="hX"></b></div></div>
  </header>
  <div class="tabs" id="tabs" role="tablist" aria-label="Działy"><button role="tab" data-g="dni" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3'/></svg><span>Godziny</span><i id="ndni"></i></button><button role="tab" data-g="pay" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 7h18v11H3z'/><circle cx='12' cy='12.5' r='2.6'/><path d='M6.5 10v.1M17.5 15v.1'/></svg><span>Zarobki</span></button><button role="tab" data-g="kon" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 3h9l4 4v14H6zM9 13l2.2 2.2L15.5 11'/></svg><span>Kontrola</span><i id="nkon"></i></button><button role="tab" data-g="rok" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 20h16M7 20v-7M12 20V6M17 20v-10'/></svg><span>Rok</span></button><button role="tab" data-g="ust" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg><span>Więcej</span></button></div>
  <div id="info" role="status"></div>
@@ -232,7 +232,7 @@ button{border-radius:12px}input,select,textarea{border-radius:10px;border-color:
   <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 1.0 z 24.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 1.1 z 24.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -367,7 +367,7 @@ function render(){DP=[];$("mname").textContent=PLM[M]+" "+Y;const f=document.cre
  const mm=S.months[key(Y,M)]||{boss:"",note:""};$("boss").value=mm.boss;$("mnote").value=mm.note;payFill(mm);DF.forEach(f=>$(f).value=S[f]||"");$("lbox").hidden=$("lcopy").hidden=true;$("sI").replaceChildren();$("name").value=S.name;$("start").value=S.start;$("rate").value=S.rate;$("mail").value=S.mail;sugList();who();bossRows();refresh()}
 function who(){const n=S.name.trim().split(/\s+/)[0];$("ttl").textContent="Karta pracy"+(n?" – "+n:"")}
 function tab(t){document.querySelector("main").dataset.tab=t;for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.g===t)}
-function hero(o){const mp=monthPay(),n=netto(mp.base,key(Y,M)),pd=paidH(key(Y,M)),d=pd!=null&&o.n?o.net-pd:0;$("hH").textContent=hm(o.net)+" h";$("hB").textContent=mp.n?zl(mp.base):"–";$("hN").textContent=n!=null?zl(n):"–";$("hD").hidden=d<=8;$("hX").textContent=words(d);
+function hero(o){const mp=monthPay(),n=netto(mp.base,key(Y,M)),pd=paidH(key(Y,M)),d=pd!=null&&o.n?o.net-pd:0;$("hH").textContent=hm(o.net)+" h";$("hB").textContent=mp.n?zl(mp.base):"–";$("hN").textContent=n!=null?zl(n):"–";const kd=money(S.dK)||0;$("hKd").hidden=n==null||!kd;$("hK").textContent="+"+zl(kd);$("hOd").hidden=n==null;$("hO").textContent="−"+zl(n==null?0:mp.base+kd-n);$("hD").hidden=d<=8;$("hX").textContent=words(d);
  const b=o.days.filter(c=>c.err.length).length;$("ndni").textContent=b;$("ndni").classList.toggle("on",b>0);$("nkon").textContent="!";$("nkon").classList.toggle("on",d>8)}
 function rate(){const r=parseFloat(S.rate.replace(",","."));return r>0&&r<1000?r:0}
 const chf=m=>(m/60*rate()).toFixed(2).replace(".",",")+" CHF";
@@ -632,7 +632,7 @@ function payCheck(o){const x=S.months[key(Y,M)]||{},R=$("yR"),put=(c,t)=>R.appen
  slipShow(x);const e=[bad("yH","ph",parseHours),bad("yC","pc",parseHours)].some(Boolean)||PF.slice(2).some(f=>(x[f]||"").trim()&&money(x[f])==null);
  if(e){put("bad","Nie rozumiem zaznaczonej liczby. Godziny np. 170,5 albo 170:30, kwoty np. 4211,95.");return}
  const mp=monthPay(),g=mp.base,est=netto(g,key(Y,M)),pd=paidH(key(Y,M)),own=hrs(x.ph),cor=hrs(x.pc)||0,pn=money(x.pn),ex=money(x.px)||0;
- if(est!=null)put("ok","Za przepracowane godziny powinno przyjść na rękę około "+zl(est)+" (brutto "+zl(g)+", bez dodatków)."+(Y!==2026?" Podatek i składki są według zasad z 2026 roku, w "+Y+" mogą być inne.":""));
+ if(est!=null)put("ok","Za przepracowane godziny powinno przyjść na rękę około "+zl(est)+" (brutto za godziny "+zl(g)+(money(S.dK)?", do tego zasiłek na dzieci "+zl(money(S.dK)):"")+", minus składki i podatek)."+(Y!==2026?" Podatek i składki są według zasad z 2026 roku, w "+Y+" mogą być inne.":""));
  if(cor&&!x.pm)put("warn","Wybierz, którego miesiąca dotyczy korekta. Bez tego nie zostanie doliczona.");
  if(pd!=null){const d=o.net-pd,k=pd-own;
   if(!o.n)put("warn","Pasek jest, ale nie ma wpisanych godzin z tego miesiąca, więc nie ma z czym porównać.");
@@ -645,7 +645,7 @@ function payCheck(o){const x=S.months[key(Y,M)]||{},R=$("yR"),put=(c,t)=>R.appen
   else put("warn","Z godzin na pasku wychodzi na rękę około "+zl(n)+", a wypłacono "+zl(pn)+". Różnica: "+zl(Math.abs(d))+". Porównaj potrącenia, bo podatek i zasiłek mogły być inne.")}}
  if(own!=null&&mp.extra-mp.meal>.5)put(ex?"ok":"warn","Dodatki za nadgodziny, święta i noc według układu: do "+zl(mp.extra-mp.meal)+", na pasku: "+(ex?zl(ex):"nie wpisano")+". Zwykłe nadgodziny szefowa może jeszcze oddać wolnym do 30 kwietnia następnego roku.")}
 function yearTable(){const t=el("table"),th=el("thead"),tb=el("tbody"),tf=el("tfoot"),tr=(tag,a)=>{const r=el("tr");a.forEach(x=>r.append(el(tag,"",x)));return r},m=v=>v.toFixed(2).replace(".",",");
- th.append(tr("th",["Miesiąc","Praca","Na pasku","Brakuje","Brakuje CHF","Brutto CHF","Na rękę około","Wypłacono"]));let W=0,D=0,C=0,G=0;
+ th.append(tr("th",["Miesiąc","Praca","Na pasku","Brakuje","Brakuje CHF","Brutto za godziny","Na rękę z zasiłkiem","Wypłacono"]));let W=0,D=0,C=0,G=0;
  for(let i=0;i<12;i++){const k=key(Y,i),o=monthCalc(Y,i),x=S.months[k]||{},slip=paidH(k),b=slip!=null?slip:hrs(x.boss);if(!o.n&&b==null)continue;
   const okR=rate()&&(!S.start||k>=S.start.slice(0,7)),g=okR?monthPay(Y,i).base:0,n=netto(g,k),d=o.n&&b!=null?o.net-b:null,sm=d!=null&&Math.abs(d)<=8;
   W+=o.net;G+=g;if(d!=null&&!sm){D+=d;if(okR)C+=d/60*rate()}
@@ -715,7 +715,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.0, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.1, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
