@@ -2,10 +2,10 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-8gyEFpA4441YIvv9qJqaqn/Y0Yy57+taPz7COiCV1qQ='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-2z4jsrkSgbTWiSNKbWBLAAKlpNPmW2dbdZlQzrrOO4w='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -142,6 +142,9 @@ button{border-radius:12px}input,select,textarea{border-radius:10px;border-color:
  .date{grid-column:1/2;grid-row:1;display:block}.date b{display:inline-block;font-size:1.15rem;margin-right:6px}.hol{display:table}
  .res{grid-column:2/4;grid-row:1;text-align:right;padding:0}.uw{grid-column:auto}.day .ml{font-size:.76rem;color:var(--mut);white-space:nowrap}
 }
+html,body,body *{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(pointer:coarse){input,select,textarea,.day input,.day select{font-size:16px}}
+.clr{display:block;margin-top:5px;padding:4px 10px;min-height:36px;font-size:.82rem;color:var(--bad);border-color:#e3c4c0;background:#fff}.clr[hidden]{display:none}
 .sug{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}.sug p{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.sug small{display:block;color:var(--mut)}#sgt{width:100%;min-height:96px;font:inherit;padding:10px}
 @media(prefers-reduced-motion:no-preference){button,.day{transition:background-color .15s,border-color .15s}}
 @page{size:A4 portrait;margin:11mm}
@@ -232,7 +235,7 @@ button{border-radius:12px}input,select,textarea{border-radius:10px;border-color:
   <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 1.1 z 24.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 1.2 z 24.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -345,6 +348,8 @@ const nMin=v=>{if(amb(v))return null;const t=v.trim()?parseMin(v):null;return t=
 function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""]],p:"",l:"",n:""},nm=i+" "+PLM[M];
  const row=el("div","day");if(dt.getDay()%6===0)row.classList.add("we");if(dt.toDateString()===new Date().toDateString())row.classList.add("today");
  const da=el("div","date");da.append(el("b","",i+"."+p2(M+1)),el("span","",PLD[dt.getDay()]));const hd=holi(Y,M,i);if(hd){row.classList.add("hd");da.append(el("em","hol",hd.pl))}
+ const cl=el("button","clr","Wyzeruj");cl.type="button";cl.setAttribute("aria-label","Wyzeruj dzień "+nm);da.append(cl);
+ cl.onclick=()=>{if(!confirm("Wyzerować "+i+"."+p2(M+1)+"? Program skasuje godziny, pauzę i stracone minuty. Uwagi zostaną."))return;const x=dayOf(k);x.b=[["",""]];x.p="";x.l="";touch(k);row.replaceWith(dayRow(i));refresh()};
  const bl=el("div","blocks"),I={};const list=d.b.length?d.b:[["",""]];
  const setB=(j,s,v)=>{const x=dayOf(k);while(x.b.length<=j)x.b.push(["",""]);x.b[j][s]=v;touch(k);upd()};
  list.forEach((b,j)=>{const w=el("div","blk");
@@ -358,7 +363,8 @@ function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""
  const pz=fld("p","Pauza (min)","numeric",nMin),st=fld("l","Stracone (min)","numeric",nMin),uw=fld("n","Uwagi","",null,"uw");
  const res=el("div","res"),nt=el("div","note");
  function paint(){const c=calc(S.days[k]);for(const f in I)I[f].classList.toggle("err",!!c.bad[f]);
-  row.classList.toggle("has",c.used&&!c.err.length);res.replaceChildren();if(c.used&&!c.err.length)res.append(el("b","",hm(c.net)+" h"),el("span",""," = "+dec(c.net)),el("small","","na kartę: "+dec(c.total)+(c.plus?" +"+c.plus:"")+(c.l?" −"+c.l:"")+(c.p?", pauza "+hm(c.p):"")));
+  const z=S.days[k];cl.hidden=!z||!(z.b.some(b=>b[0]||b[1])||z.p||z.l);
+  row.classList.toggle("has",c.used&&!c.err.length);res.replaceChildren();if(c.used&&!c.err.length)res.append(el("b","",hm(c.net)+" h"),el("span",""," = "+dec(c.net)),el("small","","na papier: Total "+dec(c.total)+(c.plus||c.l?", min."+(c.plus?" +"+c.plus:"")+(c.l?" −"+c.l:""):"")+(c.p?", pauza "+hm(c.p):"")));
   const w=payDay(Y,M,i);if(w){res.append(el("small","mon",zl(w.base)+(w.extra>.004?", z dodatkami do "+zl(w.base+w.extra):"")))}
   const t=c.err.length?[...new Set(c.err)].join(" "):c.warn.join(" ");nt.className="note "+(c.err.length?"bad":"warn");nt.textContent=t;nt.hidden=!t}
  const upd=()=>refresh();DP[i-1]=paint;row.append(da,bl,pz,st,uw,res,nt);return row}
@@ -693,9 +699,36 @@ function openView(){const o=monthCalc(Y,M),w=[];buildPrint();$("vname").textCont
  if(o.err.length)w.push("Dni z błędami nie wejdą na wydruk: "+o.err.map(i=>i+"."+p2(M+1)).join(", ")+".");
  if(!S.name.trim())w.push("Brakuje imienia i nazwiska. Wpisz je w zakładce „Więcej”.");
  $("vwarn").replaceChildren(w.length?el("div","msg warn",w.join(" ")):"");
+ if(matchMedia("(pointer:coarse)").matches)vmsg("ok","Przycisk otworzy listę. Wybierz „Drukuj”, „Zachowaj w Plikach” albo WhatsApp.");
  scr=scrollY;document.body.classList.add("pv");$("paper").style.zoom=1;fit();scrollTo(0,0);$("vprint").focus()}
 function closeView(){document.body.classList.remove("pv");scrollTo(0,scr);$("bprint").focus({preventScroll:true})}
-$("bprint").onclick=openView;$("vclose").onclick=closeView;$("vprint").onclick=()=>window.print();
+$("bprint").onclick=openView;$("vclose").onclick=closeView;
+/* PDF budowany z tej samej tabeli, którą widać w podglądzie. Telefon otwartego z ikony programu nie drukuje, ale umie udostępnić plik. */
+function cardPdf(){const P=$("print"),cx=document.createElement("canvas").getContext("2d"),out=[],
+ fix=s=>[...String(s).replace(/[−‐]/g,"-").replace(/ł/g,"l").replace(/Ł/g,"L").replace(/\u00a0/g," ")].map(c=>{const n=c.charCodeAt(0);if(n<256)return c;if(c==="–")return"\x96";const b=c.normalize("NFD")[0];return b.charCodeAt(0)<256?b:"?"}).join(""),
+ wd=(s,z,b)=>{cx.font=(b?"bold ":"")+"100px Helvetica,Arial,sans-serif";return cx.measureText(s.replace(/\x96/g,"–")).width*z/100},
+ tx=(s,x,y,z,b,al)=>{s=fix(s);const w=wd(s,z,b);if(al==="c")x-=w/2;if(al==="r")x-=w;out.push("BT /F"+(b?2:1)+" "+z+" Tf "+x.toFixed(2)+" "+y.toFixed(2)+" Td ("+s.replace(/[\\()]/g,"\\$&")+") Tj ET")},
+ ln=(a,b,c,d)=>out.push(a.toFixed(2)+" "+b.toFixed(2)+" m "+c.toFixed(2)+" "+d.toFixed(2)+" l S");
+ const L=36,R=559,hd=[...P.querySelector(".hd").children].map(x=>x.textContent);let y=800;tx(hd[0],L,y,13,1);tx(hd[1],(L+R)/2,y,13,1,"c");tx(hd[2],R,y,13,1,"r");y-=10;
+ const T=P.querySelector("table"),X=[L,214,330,402,466,R],H=18.6,n=T.rows.length;out.push("0.6 w");
+ [...T.rows].forEach((r,i)=>{const b=i===0||i===n-1,yt=y-i*H;if(b)out.push("0.92 g "+L+" "+(yt-H).toFixed(2)+" "+(R-L)+" "+H+" re f 0 g");ln(L,yt,R,yt);
+  [...r.cells].forEach((c,j)=>{let z=9.5;const s=c.textContent,m=X[j+1]-X[j]-8;while(z>5&&wd(fix(s),z,b)>m)z-=.5;if(j)tx(s,(X[j]+X[j+1])/2,yt-H+5.6,z,b,"c");else tx(s,X[1]-4,yt-H+5.6,z,b,"r")})});
+ const yb=y-n*H;ln(L,yb,R,yb);X.forEach(x=>ln(x,y,x,yb));y=yb-22;
+ for(const e of [...P.children].filter(e=>e.tagName!=="TABLE"&&!e.classList.contains("hd")&&!e.classList.contains("sg")&&e.textContent)){const b=e.tagName==="P";tx(e.textContent,L,y,b?12:9.5,b||e.style.fontWeight==="700");y-=b?17:14}
+ y=Math.max(40,y-34);const sg=[...P.querySelectorAll(".sg span")].map(x=>x.textContent);ln(L,y,L+220,y);ln(R-220,y,R,y);tx(sg[0],L,y-12,8.5);tx(sg[1],R-220,y-12,8.5);
+ const st=out.join("\n"),O=["<</Type/Catalog/Pages 2 0 R>>","<</Type/Pages/Kids[3 0 R]/Count 1>>","<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>","<</Length "+st.length+">>\nstream\n"+st+"\nendstream","<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>","<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>"];
+ let s="%PDF-1.4\n%\xe2\xe3\xcf\xd3\n";const of=[];O.forEach((o,i)=>{of.push(s.length);s+=(i+1)+" 0 obj\n"+o+"\nendobj\n"});const x=s.length;
+ s+="xref\n0 7\n0000000000 65535 f \n"+of.map(v=>String(v).padStart(10,"0")+" 00000 n \n").join("")+"trailer\n<</Size 7/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF";
+ return Uint8Array.from(s,c=>c.charCodeAt(0))}
+const vmsg=(c,t)=>$("vwarn").append(el("div","msg "+c,t));
+$("vprint").onclick=async()=>{if(!matchMedia("(pointer:coarse)").matches){window.print();return}
+ try{const nm="Stundenrapport-"+Y+"-"+p2(M+1)+".pdf",f=new File([cardPdf()],nm,{type:"application/pdf"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=el("a"),u=URL.createObjectURL(f);a.href=u;a.download=nm;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);vmsg("ok","PDF zapisany w pobranych plikach: "+nm)
+ }catch(e){vmsg("bad","Nie udało się utworzyć PDF: "+e.message)}};
+/* bez powiększania: iPhone pomija część ustawień strony, więc gesty blokujemy też tutaj */
+for(const g of["gesturestart","gesturechange","gestureend","dblclick"])document.addEventListener(g,e=>{if(g!=="dblclick"||matchMedia("(pointer:coarse)").matches)e.preventDefault()},{passive:false});
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
 window.addEventListener("resize",()=>{if(document.body.classList.contains("pv")){$("paper").style.zoom=1;fit()}});
 window.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("pv"))closeView()});
 const mset=(f,v)=>{const k=key(Y,M),x=S.months[k]||(S.months[k]={boss:"",note:"",t:0});x[f]=v;x.t=Date.now();save();refresh()};
@@ -715,7 +748,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.1, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.2, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
