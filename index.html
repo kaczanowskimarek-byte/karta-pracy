@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-q6jPIFYv37pxAvRuVXcE3ZcF0bxbk47m5wHxLYqCH5g='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-CTHchQirqv3VJiFTnZf9021wdkDul0CyCJtAalftZuA='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -280,7 +280,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Pauza:</b> wpisuj zwykłe minuty z zegara, np. 25, a przy godzinie i kwadransie 75. Na zapis szefowej (0,25 +10) przelicza je program. Wpisu z przecinkiem program nie przyjmie.</li>
   <li><b>Na papierowej karcie:</b> niczego nie przeliczasz. Wpisujesz w programie prawdziwe godziny i minuty, a pod dniem masz gotowe liczby do kolumn Total, min. i Pause. Przepisz je tak, jak stoją. Gdzie jest „puste”, nic nie wpisuj. Pauza 0,25 +10 to kwadrans i 10 minut, czyli 25 minut.</li>
   <li><b>Stracone:</b> minuty odjęte z własnej winy (na karcie szefowej „−10”).</li>
-  <li><b>Dodatkowe:</b> minuty pracy poza godzinami od–do, np. 10 za pranie ścierek w biurze. Doliczają się do czasu pracy i do zapłaty. Możesz je wpisać później, gdy karta na ten dzień jest już wypełniona. Total, min. i pauza zostają bez zmian. Dodatkowe minuty mają osobne pole na ekranie i osobną kolumnę „Zusatz” na wydruku. Na papierowej karcie dopisz je obok.</li>
+  <li><b>Dodatkowe:</b> minuty pracy poza godzinami od–do, np. 10 za pranie ścierek w biurze. Doliczają się do czasu pracy i do zapłaty. Możesz je wpisać później, gdy karta na ten dzień jest już wypełniona. Total, min. i pauza zostają bez zmian. Dodatkowe minuty mają osobne pole na ekranie i osobną kolumnę „Zusatz” na wydruku. Na papierowej karcie dopisz je obok, w zapisie szefowej, np. 35 minut to „0,50 +5”.</li>
   <li><b>Do zapłaty</b> = godziny od–do − pauza − stracone + dodatkowe, liczone co do minuty.</li>
   <li><b>Sposób szefowej:</b> każdy dzień w dół do kwadransa (Total), reszta minut osobno (min.), a na koniec miesiąca minuty i pauzy zaokrąglone do kwadransa.</li>
   <li><b>Szczegóły dnia</b> pojawiają się pod wpisanymi godzinami. Nadgodziny liczą się od poniedziałku do niedzieli, dopiero ponad 42 h. Wynik tygodnia jest ostateczny, gdy wpisane są wszystkie dni. Zwykłe nadgodziny szefowa może oddać wolnym do 30 kwietnia, dlatego przy dodatkach jest „do”.</li>
@@ -291,7 +291,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 1.9 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 2.0 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -433,7 +433,7 @@ function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""
   const z=S.days[k];cl.hidden=!z||!(z.b.some(b=>b[0]||b[1])||z.p||z.l||z.x);
   row.classList.toggle("has",c.used&&!c.err.length);res.replaceChildren();if(c.used&&!c.err.length)res.append(el("b","",hm(c.net)+" h"),el("span",""," = "+dec(c.net)));
   pp.replaceChildren();pp.hidden=!c.used||!!c.err.length;
-  if(!pp.hidden){pp.append(el("span","ph","Przepisz na kartę szefowej:"));[["Total (Std)",c.total?dec(c.total):"0"],["min.",mi(c.plus,c.l)],["Pause",c.p?pd(c.p):""],...(c.x?[["Dodatkowe, dopisz osobno",xm(c.x)]]:[])].forEach(([a,b])=>{const x=el("span","pc"+(b?"":" no"));x.append(el("small","",a),el("b","",b||"puste"));pp.append(x)})}
+  if(!pp.hidden){pp.append(el("span","ph","Przepisz na kartę szefowej:"));[["Total (Std)",c.total?dec(c.total):"0"],["min.",mi(c.plus,c.l)],["Pause",c.p?pd(c.p):""],...(c.x?[["Dodatkowe (Std), dopisz osobno",pd(c.x)]]:[])].forEach(([a,b])=>{const x=el("span","pc"+(b?"":" no"));x.append(el("small","",a),el("b","",b||"puste"));pp.append(x)})}
   const w=payDay(Y,M,i);dt2.replaceChildren();dt2.hidden=!w||!!c.err.length;
   if(w){const it=(a,b,k)=>{const x=el("span",k||"");x.append(a+" ",el("b","",b));dt2.append(x)};
    if(c.x)it("Dodatkowe minuty, wliczone:",xm(c.x));
@@ -881,14 +881,14 @@ const wyc=(()=>{
 /* ---------- wydruk po niemiecku ---------- */
 function buildPrint(){const o=monthCalc(Y,M),P=$("print"),h=el("div","hd");h.append(el("span","","Stundenrapport"),el("span","",S.name),el("span","",DEM[M]+" "+Y));
  const t=el("table"),tr=(tag,a)=>{const r=el("tr");a.forEach(x=>r.append(el(tag,"",x)));return r};
- const th=el("thead"),tb=el("tbody"),tf=el("tfoot");th.append(tr("th",["Datum","Von – bis","Total (Std)","min.","Pause (Std)",...(o.x?["Zusatz"]:[])]));
+ const th=el("thead"),tb=el("tbody"),tf=el("tfoot");th.append(tr("th",["Datum","Von – bis","Total (Std)","min.","Pause (Std)",...(o.x?["Zusatz (Std)"]:[])]));
  o.days.forEach((c,i)=>{const dt=new Date(Y,M,i+1),ok=c.used&&!c.err.length;tb.append(tr("td",[(holi(Y,M,i+1)?holi(Y,M,i+1).de+"  ·  ":"")+DED[dt.getDay()]+", "+p2(i+1)+"."+p2(M+1)+"."+Y,
-  ok?c.blocks.map(b=>hm(b[0])+" – "+hm(b[1])).join("  /  "):"–",ok?(c.total?dec(c.total):"0"):"–",ok?mi(c.plus,c.l):"",ok&&c.p?pd(c.p):"",...(o.x?[ok&&c.x?"+"+c.x:""]:[])]))});
- tf.append(tr("td",["Total","",dec(o.total),mi(o.plus,o.l),o.p?pd(o.p):"",...(o.x?["+"+o.x]:[])]));t.append(th,tb,tf);
+  ok?c.blocks.map(b=>hm(b[0])+" – "+hm(b[1])).join("  /  "):"–",ok?(c.total?dec(c.total):"0"):"–",ok?mi(c.plus,c.l):"",ok&&c.p?pd(c.p):"",...(o.x?[ok&&c.x?pd(c.x):""]:[])]))});
+ tf.append(tr("td",["Total","",dec(o.total),mi(o.plus,o.l),o.p?pd(o.p):"",...(o.x?[pd(o.x)]:[])]));t.append(th,tb,tf);
  const s=el("div","sg");s.append(el("span","","Datum, Unterschrift Mitarbeiter/in"),el("span","","Datum, Unterschrift Arbeitgeber/in"));
  const e=el("p","","Arbeitszeit genau: "+dec(o.net)+" Std.");e.style.cssText="font-size:12pt;font-weight:700;margin:10px 0 2px";
  const fe=el("div","",o.hol?"Davon an Feiertagen gearbeitet: "+dec(o.hol)+" Std.":"");fe.style.fontWeight="700";
- P.replaceChildren(h,t,e,fe,el("div","","Total + min. − Pause"+(o.x?" + Zusatz":"")+": "+dec(o.total)+(o.plus-o.l?(o.plus>o.l?" + ":" − ")+dec(Math.abs(o.plus-o.l)):"")+(o.p?" − "+dec(o.p):"")+(o.x?" + "+dec(o.x):"")+" = "+dec(o.net)+" Std."),el("div","","15 Min. = 0,25 / 30 Min. = 0,50 / 45 Min. = 0,75. Pause gleich: 0,25 +10 = 25 Min."),...(o.x?[el("div","","Zusatz = zusätzliche Arbeit ausserhalb der Zeiten Von – bis, in Minuten.")]:[]),s)}
+ P.replaceChildren(h,t,e,fe,el("div","","Total + min. − Pause"+(o.x?" + Zusatz":"")+": "+dec(o.total)+(o.plus-o.l?(o.plus>o.l?" + ":" − ")+dec(Math.abs(o.plus-o.l)):"")+(o.p?" − "+dec(o.p):"")+(o.x?" + "+dec(o.x):"")+" = "+dec(o.net)+" Std."),el("div","","15 Min. = 0,25 / 30 Min. = 0,50 / 45 Min. = 0,75. Pause gleich: 0,25 +10 = 25 Min."),...(o.x?[el("div","","Zusatz = zusätzliche Arbeit ausserhalb der Zeiten Von – bis. Gleich geschrieben wie die Pause.")]:[]),s)}
 window.addEventListener("beforeprint",buildPrint);
 
 /* ---------- przyciski ---------- */
@@ -951,7 +951,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.9, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 2.0, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
