@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-04yZY3FmhkhNVYFDWZtFaKMvvUkPqZBgyvFL9InRkDA='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-gZWi7wM/AT/zDoB7YNKPW+goLh93l57y9NyeMJDFvpA='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -35,7 +35,7 @@ label{display:block;font-size:.85rem;color:var(--mut)}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
 .msg{border-radius:8px;padding:10px 12px;margin:10px 0 0}
 .msg.bad{background:var(--badbg);color:var(--bad)}.msg.warn{background:var(--warnbg);color:var(--warn)}.msg.ok{background:var(--okbg);color:var(--ok)}
-.head,.day{display:grid;grid-template-columns:108px 286px 80px 92px 1fr 180px;gap:10px;align-items:start}
+.head,.day{display:grid;grid-template-columns:104px 280px 76px 92px 98px 1fr 160px;gap:10px;align-items:start}
 .head{font-size:.85rem;color:var(--mut);padding:0 0 6px;border-bottom:2px solid var(--line)}
 .day{padding:7px 0;border-bottom:1px solid var(--line)}
 .day.we{background:#f4f6f5}.day.today{box-shadow:inset 4px 0 var(--acc)}
@@ -137,10 +137,10 @@ button{border-radius:12px}input,select,textarea{border-radius:10px;border-color:
  .tabs{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px #0d3b3626}
  .tabs button{flex-direction:column;gap:2px;font-size:.72rem;padding:6px 2px;min-height:50px;position:relative}.tabs i{position:absolute;top:2px;left:54%}
  .box{padding:14px}.box[data-days]{padding:6px;background:none;box-shadow:none}
- .day,.day:hover{grid-template-columns:1fr 1fr 1.5fr;gap:8px;background:#fff;margin:0 0 10px;padding:12px;box-shadow:0 1px 2px #0d3b3614,0 4px 14px #0d3b360d}
+ .day,.day:hover{grid-template-columns:1fr 1fr 1fr;gap:8px;background:#fff;margin:0 0 10px;padding:12px;box-shadow:0 1px 2px #0d3b3614,0 4px 14px #0d3b360d}
  .day.we{background:#f7f9f8}.day.hd{background:#fff4df}.day.today{box-shadow:inset 0 0 0 2px var(--acc)}
  .date{grid-column:1/2;grid-row:1;display:block}.date b{display:inline-block;font-size:1.15rem;margin-right:6px}.hol{display:table}
- .res{grid-column:2/4;grid-row:1;text-align:right;padding:0}.uw{grid-column:auto}.day .ml{font-size:.76rem;color:var(--mut);white-space:nowrap}
+ .res{grid-column:2/4;grid-row:1;text-align:right;padding:0}.uw{grid-column:1/-1}.day .ml{font-size:.76rem;color:var(--mut);white-space:nowrap}
 }
 html,body,body *{touch-action:pan-x pan-y}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(pointer:coarse){input,select,textarea,.day input,.day select{font-size:16px}}
@@ -194,7 +194,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
  <div id="info" role="status"></div>
  <details class="box" data-t="dni" id="chk"><summary id="chkh"></summary><ul id="chkl"></ul></details>
  <div class="box" data-t="dni" data-days>
-  <div class="head"><span style="padding-left:10px">Dzień</span><span>Od – do</span><span>Pauza (min)</span><span>Stracone (min)</span><span>Uwagi</span><span>Do zapłaty</span></div>
+  <div class="head"><span style="padding-left:10px">Dzień</span><span>Od – do</span><span>Pauza (min)</span><span>Stracone (min)</span><span>Dodatkowe (min)</span><span>Uwagi</span><span>Do zapłaty</span></div>
   <div id="days"></div>
  </div>
  <div class="box" data-t="pay"><details id="pd" open><summary id="ph"></summary>
@@ -280,7 +280,8 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Pauza:</b> wpisuj zwykłe minuty z zegara, np. 25, a przy godzinie i kwadransie 75. Na zapis szefowej (0,25 +10) przelicza je program. Wpisu z przecinkiem program nie przyjmie.</li>
   <li><b>Na papierowej karcie:</b> niczego nie przeliczasz. Wpisujesz w programie prawdziwe godziny i minuty, a pod dniem masz gotowe liczby do kolumn Total, min. i Pause. Przepisz je tak, jak stoją. Gdzie jest „puste”, nic nie wpisuj. Pauza 0,25 +10 to kwadrans i 10 minut, czyli 25 minut.</li>
   <li><b>Stracone:</b> minuty odjęte z własnej winy (na karcie szefowej „−10”).</li>
-  <li><b>Do zapłaty</b> = godziny od–do − pauza − stracone, liczone co do minuty.</li>
+  <li><b>Dodatkowe:</b> minuty pracy poza godzinami od–do, np. 10 za pranie ścierek w biurze. Godziny i Total zostają bez zmian, a na kartę szefowej minuty idą do kolumny „min.”.</li>
+  <li><b>Do zapłaty</b> = godziny od–do − pauza − stracone + dodatkowe, liczone co do minuty.</li>
   <li><b>Sposób szefowej:</b> każdy dzień w dół do kwadransa (Total), reszta minut osobno (min.), a na koniec miesiąca minuty i pauzy zaokrąglone do kwadransa.</li>
   <li><b>Szczegóły dnia</b> pojawiają się pod wpisanymi godzinami. Nadgodziny liczą się od poniedziałku do niedzieli, dopiero ponad 42 h. Wynik tygodnia jest ostateczny, gdy wpisane są wszystkie dni. Zwykłe nadgodziny szefowa może oddać wolnym do 30 kwietnia, dlatego przy dodatkach jest „do”.</li>
   <li><b>Firma:</b> symulacja własnej działalności. Przesuwaj suwaki, a program policzy, ile zostałoby na rękę za te same godziny co w wybranym miesiącu. Stawki to cena brutto dla klienta. Nie zmienia to wpisanych godzin.</li>
@@ -290,7 +291,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 1.7 z 25.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 1.8 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -340,10 +341,11 @@ const words=m=>{m=Math.abs(Math.round(m));const h=Math.floor(m/60),i=m%60;return
 const q=m=>Math.round(m/15)*15;
 
 /* pauza i stracone: tylko zwykłe minuty z zegara, na zapis szefowej przelicza program */
+const onlyAdd=s=>/^\s*[-–−]/.test(s||"")?null:onlyMin(String(s||"").replace(/^\s*\+\s*/,""));
 const onlyMin=s=>/^\s*([-–−]?\s*\d{1,3}|[-–—−]?)\s*$/.test(s||"")?parseMin(s||""):null;
 
 /* ---------- liczenie ---------- */
-function calc(d){const r={used:false,work:0,total:0,plus:0,p:0,l:0,net:0,gap:0,err:[],warn:[],blocks:[],bad:{}};if(!d)return r;
+function calc(d){const r={used:false,work:0,total:0,plus:0,p:0,l:0,x:0,net:0,gap:0,err:[],warn:[],blocks:[],bad:{}};if(!d)return r;
  let prev=null;
  (d.b||[]).forEach((b,i)=>{const a=b[0].trim(),z=b[1].trim();if(!a&&!z)return;r.used=true;
   const x=parseTime(a),y=parseTime(z);
@@ -353,23 +355,26 @@ function calc(d){const r={used:false,work:0,total:0,plus:0,p:0,l:0,net:0,gap:0,e
   if(y<=x){r.bad[i+"z"]=1;r.err.push("Koniec jest wcześniej niż początek.");return}
   if(prev!=null){if(x<prev){r.bad[i+"a"]=1;r.err.push("Bloki godzin nachodzą na siebie.");return}r.gap+=x-prev}
   prev=y;r.work+=y-x;r.blocks.push([x,y])});
- r.p=onlyMin(d.p);r.l=onlyMin(d.l);
+ r.p=onlyMin(d.p);r.l=onlyMin(d.l);r.x=onlyAdd(d.x);
+ if(r.x==null){r.bad.x=1;r.x=0;r.err.push("Dodatkowe: wpisz liczbę minut, np. 10.")}
  if(r.p==null){r.bad.p=1;r.p=0;r.err.push("Pauza: wpisz zwykłe minuty, np. 25. Na zapis szefowej przeliczy je program.")}
  if(r.l==null){r.bad.l=1;r.l=0;r.err.push("Stracone: wpisz liczbę minut, np. 10.")}
  if(!r.used&&(r.p||r.l))r.err.push("Są minuty do odjęcia, ale nie ma godzin pracy.");
- if(r.err.length){r.work=0;r.p=0;r.l=0;return r}
- r.total=Math.floor(r.work/15)*15;r.plus=r.work-r.total;r.net=r.work-r.p-r.l;
- if(r.net<0){r.err.push("Odjęto więcej niż przepracowano.");r.net=r.work=r.total=r.plus=r.p=r.l=0;return r}
+ if(!r.used&&r.x)r.err.push("Są dodatkowe minuty, ale nie ma godzin pracy. Jeśli to była cała praca tego dnia, wpisz ją jako godziny od–do.");
+ if(r.err.length){r.work=0;r.p=0;r.l=0;r.x=0;return r}
+ r.total=Math.floor(r.work/15)*15;r.plus=r.work-r.total+r.x;r.net=r.work-r.p-r.l+r.x;
+ if(r.net<0){r.err.push("Odjęto więcej niż przepracowano.");r.net=r.work=r.total=r.plus=r.p=r.l=r.x=0;return r}
  if(r.gap&&r.p)r.warn.push("Przerwa między blokami ("+words(r.gap)+") jest już odliczona. Pauza "+words(r.p)+" odejmie się dodatkowo. Zostaw ją tylko, jeśli to była inna przerwa.");
  if(r.work<60)r.warn.push("Mniej niż godzina pracy. Sprawdź godziny.");
  if(r.blocks[0]&&(r.blocks[0][0]<300||prev>1320))r.warn.push("Nietypowa pora: początek przed 5:00 albo koniec po 22:00.");
  if(r.p>=120)r.warn.push("Bardzo długa pauza: "+words(r.p)+".");
  if(r.l>60)r.warn.push("Dużo straconego czasu: "+words(r.l)+".");
+ if(r.x>60)r.warn.push("Dużo dodatkowych minut: "+words(r.x)+". Jeśli to osobna praca, lepiej wpisz ją przyciskiem + jako godziny.");
  if(r.work>720)r.warn.push("Ponad 12 godzin pracy. Sprawdź, czy godziny są dobre.");
  return r}
-function monthCalc(y,m){const o={days:[],hol:0,sun:0,work:0,total:0,plus:0,p:0,l:0,net:0,n:0,err:[]};
+function monthCalc(y,m){const o={days:[],hol:0,sun:0,work:0,total:0,plus:0,p:0,l:0,x:0,net:0,n:0,err:[]};
  for(let i=1,n=new Date(y,m+1,0).getDate();i<=n;i++){const k=key(y,m,i),c=calc(S.days[k]);o.days.push(c);
-  if(c.err.length)o.err.push(i);if(c.used&&!c.err.length)o.n++;if(holi(y,m,i))o.hol+=c.net;else if(!new Date(y,m,i).getDay())o.sun+=c.net;for(const f of["work","total","plus","p","l","net"])o[f]+=c[f]}
+  if(c.err.length)o.err.push(i);if(c.used&&!c.err.length)o.n++;if(holi(y,m,i))o.hol+=c.net;else if(!new Date(y,m,i).getDay())o.sun+=c.net;for(const f of["work","total","plus","p","l","x","net"])o[f]+=c[f]}
  o.boss=o.total+q(o.plus-o.l)-q(o.p);o.any=o.days.some((c,i)=>filled(S.days[key(y,m,i+1)]));return o}
 const key=(y,m,d)=>y+"-"+p2(m+1)+(d?"-"+p2(d):"");
 
@@ -381,7 +386,7 @@ function clean(o){if(!o||typeof o!=="object"||o.v!==1||typeof o.days!=="object"|
  const r=blank();r.name=str(o.name,80);r.rate=str(o.rate,12);r.start=/^\d{4}-\d\d-\d\d$/.test(o.start)?o.start:"";DF.forEach(f=>r[f]=o[f]===undefined?DEF[f]||"":str(o[f],12));r.t=num(o.t);r.mail=str(o.mail,120);r.sug=(Array.isArray(o.sug)?o.sug:[]).slice(0,300).filter(x=>x&&typeof x==="object"&&num(x.i)>0).map(x=>({i:num(x.i),x:str(x.x,1000),s:num(x.s)}));
  if(o.fi&&typeof o.fi==="object")r.fi=firma.clean(o.fi);if(o.wy&&typeof o.wy==="object")r.wy=wyc.clean(o.wy);
  for(const[k,d]of Object.entries(o.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&d&&typeof d==="object")
-  r.days[k]={b:(Array.isArray(d.b)?d.b:[]).slice(0,6).filter(Array.isArray).map(b=>[str(b[0],8),str(b[1],8)]),p:str(d.p,8),l:str(d.l,8),n:str(d.n,200),t:num(d.t)},Array.isArray(d.k)&&(r.days[k].k=[0,1,2].map(i=>str(d.k[i],14)));
+  r.days[k]={b:(Array.isArray(d.b)?d.b:[]).slice(0,6).filter(Array.isArray).map(b=>[str(b[0],8),str(b[1],8)]),p:str(d.p,8),l:str(d.l,8),n:str(d.n,200),t:num(d.t)},d.x&&(r.days[k].x=str(d.x,8)),Array.isArray(d.k)&&(r.days[k].k=[0,1,2].map(i=>str(d.k[i],14)));
  for(const[k,d]of Object.entries(o.months||{}))if(/^\d{4}-\d\d$/.test(k)&&d&&typeof d==="object"){const x=r.months[k]={boss:str(d.boss,12),note:str(d.note,300),pm:/^\d{4}-\d\d$/.test(d.pm)?d.pm:"",t:num(d.t)};PF.forEach(f=>x[f]=str(d[f],14))}
  return r}
 let broken=false;
@@ -410,7 +415,7 @@ function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""
  const row=el("div","day");if(dt.getDay()%6===0)row.classList.add("we");if(dt.toDateString()===new Date().toDateString())row.classList.add("today");
  const da=el("div","date");da.append(el("b","",i+"."+p2(M+1)),el("span","",PLD[dt.getDay()]));const hd=holi(Y,M,i);if(hd){row.classList.add("hd");da.append(el("em","hol",hd.pl))}
  const cl=el("button","clr","Wyzeruj");cl.type="button";cl.setAttribute("aria-label","Wyzeruj dzień "+nm);da.append(cl);
- cl.onclick=()=>{if(!confirm("Wyzerować "+i+"."+p2(M+1)+"? Program skasuje godziny, pauzę i stracone minuty. Uwagi zostaną."))return;const x=dayOf(k);x.b=[["",""]];x.p="";x.l="";touch(k);row.replaceWith(dayRow(i));refresh()};
+ cl.onclick=()=>{if(!confirm("Wyzerować "+i+"."+p2(M+1)+"? Program skasuje godziny, pauzę, stracone i dodatkowe minuty. Uwagi zostaną."))return;const x=dayOf(k);x.b=[["",""]];x.p="";x.l="";delete x.x;touch(k);row.replaceWith(dayRow(i));refresh()};
  const bl=el("div","blocks"),I={};const list=d.b.length?d.b:[["",""]];
  const setB=(j,s,v)=>{const x=dayOf(k);while(x.b.length<=j)x.b.push(["",""]);x.b[j][s]=v;touch(k);upd()};
  list.forEach((b,j)=>{const w=el("div","blk");
@@ -420,16 +425,17 @@ function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""
   if(!j&&list.length>=6)bt.disabled=true;
   bt.onclick=()=>{const x=dayOf(k);if(j)x.b.splice(j,1);else{if(!x.b.length)x.b.push(["",""]);x.b.push(["",""])}touch(k);const nr=dayRow(i);row.replaceWith(nr);refresh();if(!j){const a=nr.querySelectorAll(".blk select");a[a.length-4].focus()}};
   w.append(bt);bl.append(w)});
- const fld=(f,lab,mode,norm,c)=>{const w=el("div",c||""),e=inp(d[f],nm+", "+lab,mode,v=>{dayOf(k)[f]=v;touch(k);upd()},norm);w.append(el("span","ml",lab),e);I[f]=e;return w};
- const pz=fld("p","Pauza (min)","numeric",nMin),st=fld("l","Stracone (min)","numeric",nMin),uw=fld("n","Uwagi","",null,"uw");
+ const fld=(f,lab,mode,norm,c)=>{const w=el("div",c||""),e=inp(d[f]||"",nm+", "+lab,mode,v=>{dayOf(k)[f]=v;touch(k);upd()},norm);w.append(el("span","ml",lab),e);I[f]=e;return w};
+ const pz=fld("p","Pauza (min)","numeric",nMin),st=fld("l","Stracone (min)","numeric",nMin),dx=fld("x","Dodatkowe (min)","numeric",v=>{const t=v.trim()?onlyAdd(v):null;return t==null?null:t?String(t):""}),uw=fld("n","Uwagi","",null,"uw");
  const res=el("div","res"),nt=el("div","note"),dt2=el("div","det"),pp=el("div","pap");
  function paint(){const c=calc(S.days[k]);for(const f in I)I[f].classList.toggle("err",!!c.bad[f]);
-  const z=S.days[k];cl.hidden=!z||!(z.b.some(b=>b[0]||b[1])||z.p||z.l);
+  const z=S.days[k];cl.hidden=!z||!(z.b.some(b=>b[0]||b[1])||z.p||z.l||z.x);
   row.classList.toggle("has",c.used&&!c.err.length);res.replaceChildren();if(c.used&&!c.err.length)res.append(el("b","",hm(c.net)+" h"),el("span",""," = "+dec(c.net)));
   pp.replaceChildren();pp.hidden=!c.used||!!c.err.length;
   if(!pp.hidden){pp.append(el("span","ph","Przepisz na kartę szefowej:"));[["Total (Std)",c.total?dec(c.total):"0"],["min.",mi(c.plus,c.l)],["Pause",c.p?pd(c.p):""]].forEach(([a,b])=>{const x=el("span","pc"+(b?"":" no"));x.append(el("small","",a),el("b","",b||"puste"));pp.append(x)})}
   const w=payDay(Y,M,i);dt2.replaceChildren();dt2.hidden=!w||!!c.err.length;
   if(w){const it=(a,b,k)=>{const x=el("span",k||"");x.append(a+" ",el("b","",b));dt2.append(x)};
+   if(c.x)it("W tym dodatkowe minuty:","+"+c.x+" min");
    it("Za godziny:",zl(w.base));
    if(w.over)it("Nadgodziny "+hm(w.over)+" h"+(w.sp?":":", +25%:"),w.sp?"liczy się wyższy dodatek 50%":"+ do "+zl(w.cOver));
    if(w.cSp)it("Niedziela lub święto, +50%:","+ do "+zl(w.cSp));
@@ -438,7 +444,7 @@ function dayRow(i){const k=key(Y,M,i),dt=new Date(Y,M,i),d=S.days[k]||{b:[["",""
    if(w.extra>.004)it("Razem:","do "+zl(w.base+w.extra),"sum1");
    it("W tym tygodniu:",hm(w.wk)+" z 42 h, "+(w.wk>2520?"nadgodziny "+hm(w.wk-2520)+" h":w.wk===2520?"od teraz nadgodziny":"do nadgodzin zostało "+hm(2520-w.wk)+" h"),"wk"+(w.wk>2520?" ov":""))}
   const t=c.err.length?[...new Set(c.err)].join(" "):c.warn.join(" ");nt.className="note "+(c.err.length?"bad":"warn");nt.textContent=t;nt.hidden=!t}
- const upd=()=>refresh();DP[i-1]=paint;row.append(da,bl,pz,st,uw,res,pp,dt2,nt);return row}
+ const upd=()=>refresh();DP[i-1]=paint;row.append(da,bl,pz,st,dx,uw,res,pp,dt2,nt);return row}
 function render(){DP=[];$("mname").textContent=PLM[M]+" "+Y;const f=document.createDocumentFragment();
  for(let i=1,n=new Date(Y,M+1,0).getDate();i<=n;i++)f.append(dayRow(i));$("days").replaceChildren(f);
  const mm=S.months[key(Y,M)]||{boss:"",note:""};$("boss").value=mm.boss;$("mnote").value=mm.note;payFill(mm);DF.forEach(f=>$(f).value=S[f]||"");$("lbox").hidden=$("lcopy").hidden=true;$("sI").replaceChildren();$("name").value=S.name;$("start").value=S.start;$("rate").value=S.rate;$("mail").value=S.mail;sugList();who();bossRows();refresh()}
@@ -453,7 +459,7 @@ function refresh(){const o=monthCalc(Y,M),s=$("sum");s.replaceChildren();
  const add=(t,b,x,c)=>{const d=el("div",c||"");d.append(el("span","",t),el("b","",b));if(x)d.append(" ",el("small","",x));s.append(d)};
  add("Do zapłaty (co do minuty)",hm(o.net)+" h","= "+dec(o.net),"big");const mp=monthPay();if(mp.n){add("Za godziny (brutto)",zl(mp.base),"stawka z umowy","big");add("Dodatki, najwyżej",zl(mp.extra),"układ zbiorowy")}
  add("Sposobem szefowej",dec(o.boss),"zaokrąglone do kwadransa");
- add("Godziny od–do",hm(o.work),o.n+" dni pracy");if(o.hol)add("Praca w święta",hm(o.hol));if(o.sun)add("Praca w niedziele",hm(o.sun));add("Pauzy",hm(o.p));add("Stracone",hm(o.l));
+ add("Godziny od–do",hm(o.work),o.n+" dni pracy");if(o.hol)add("Praca w święta",hm(o.hol));if(o.sun)add("Praca w niedziele",hm(o.sun));add("Pauzy",hm(o.p));add("Stracone",hm(o.l));if(o.x)add("Dodatkowe minuty",hm(o.x));
  DP.forEach(f=>f());KP.forEach(f=>f(o));payTable(o);compare(o);payCheck(o);yearTable();check(o);holList();gavList();hero(o);if(document.querySelector("main").dataset.tab==="fir")firTab()}
 /* ---------- ile za dany dzień ----------
    Podstawa: jak na pasku wypłaty, stawka / (1 + 8,33% urlop + 1,5% święta + 8,33% trzynasta), zaokrąglona do 5 rapów.
@@ -871,6 +877,9 @@ const wyc=(()=>{
  return{show,clean,merge,calc,live,get}})();
 
 /* ---------- wydruk po niemiecku ---------- */
+/* dni z taką samą liczbą dodatkowych minut razem; wiersze do 100 znaków, bo PDF ich nie zawija */
+function exLines(o){if(!o.x)return[];const G={};o.days.forEach((c,i)=>{if(c.x)(G[c.x]=G[c.x]||[]).push((i+1)+".")});const L=["Zusatzarbeit, in der Spalte min. enthalten (total "+o.x+" Min.):"];
+ Object.keys(G).map(Number).sort((a,b)=>a-b).forEach((m,j,A)=>G[m].forEach((d,i)=>{const w=(i?"":"+"+m+" Min. am ")+d+(i<G[m].length-1?"":j<A.length-1?";":"");if((L[L.length-1]+" "+w).length>110)L.push(w);else L[L.length-1]+=" "+w}));return L}
 function buildPrint(){const o=monthCalc(Y,M),P=$("print"),h=el("div","hd");h.append(el("span","","Stundenrapport"),el("span","",S.name),el("span","",DEM[M]+" "+Y));
  const t=el("table"),tr=(tag,a)=>{const r=el("tr");a.forEach(x=>r.append(el(tag,"",x)));return r};
  const th=el("thead"),tb=el("tbody"),tf=el("tfoot");th.append(tr("th",["Datum","Von – bis","Total (Std)","min.","Pause (Std)"]));
@@ -880,7 +889,7 @@ function buildPrint(){const o=monthCalc(Y,M),P=$("print"),h=el("div","hd");h.app
  const s=el("div","sg");s.append(el("span","","Datum, Unterschrift Mitarbeiter/in"),el("span","","Datum, Unterschrift Arbeitgeber/in"));
  const e=el("p","","Arbeitszeit genau: "+dec(o.net)+" Std.");e.style.cssText="font-size:12pt;font-weight:700;margin:10px 0 2px";
  const fe=el("div","",o.hol?"Davon an Feiertagen gearbeitet: "+dec(o.hol)+" Std.":"");fe.style.fontWeight="700";
- P.replaceChildren(h,t,e,fe,el("div","","Total + min. − Pause: "+dec(o.total)+(o.plus-o.l?(o.plus>o.l?" + ":" − ")+dec(Math.abs(o.plus-o.l)):"")+(o.p?" − "+dec(o.p):"")+" = "+dec(o.net)+" Std."),el("div","","15 Min. = 0,25 / 30 Min. = 0,50 / 45 Min. = 0,75. Pause gleich: 0,25 +10 = 25 Min."),s)}
+ P.replaceChildren(h,t,e,fe,el("div","","Total + min. − Pause: "+dec(o.total)+(o.plus-o.l?(o.plus>o.l?" + ":" − ")+dec(Math.abs(o.plus-o.l)):"")+(o.p?" − "+dec(o.p):"")+" = "+dec(o.net)+" Std."),el("div","","15 Min. = 0,25 / 30 Min. = 0,50 / 45 Min. = 0,75. Pause gleich: 0,25 +10 = 25 Min."),...exLines(o).map(x=>el("div","",x)),s)}
 window.addEventListener("beforeprint",buildPrint);
 
 /* ---------- przyciski ---------- */
@@ -943,7 +952,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.7, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 1.8, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
