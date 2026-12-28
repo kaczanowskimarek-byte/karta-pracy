@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'sha256-nnamIoLLLpiA8OMZTlMNNc8Lis6agbe/3y+F/zK1f6s='; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'sha256-EAwCbtLN4wU7lnv8EK2npcvr2m+2u8QY9z47kw7pnGE='; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -219,7 +219,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
  <div class="box" data-t="kon"><h2>Pasek wypłaty (Lohnabrechnung)</h2>
   <p>Wczytaj PDF z paskiem albo wpisz kwoty. Możesz wybrać kilka plików naraz. Program zapisuje same kwoty, plik zostaje u Ciebie i nigdzie nie jest wysyłany.</p>
   <div class="btns" style="margin-bottom:10px"><button id="sF" class="main">Wczytaj pasek (PDF albo zdjęcie)</button><button id="sT">Wklej tekst</button><button id="sX">Wyczyść pasek</button><input id="sf" type="file" accept=".pdf,application/pdf,image/*" multiple hidden></div>
-  <div id="sP" hidden><div id="sZ" hidden><p class="msg ok"><b>Zdjęcie jest dodane.</b> Teraz przenieś z niego liczby:</p><ol style="margin:8px 0;padding-left:22px"><li>Przytrzymaj palec na tekście na zdjęciu.</li><li>Wybierz „Zaznacz wszystko”, potem „Kopiuj”.</li><li>Stuknij „Wklej i odczytaj” pod zdjęciem.</li></ol><p style="margin:0 0 8px">Tekst się nie zaznacza? Zrób to samo w aplikacji Zdjęcia i wróć tutaj. Możesz też przepisać kwoty ręcznie do pól niżej, w „Pozycje z paska”.</p><img id="sG" alt="Zdjęcie paska wypłaty" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text"><p style="margin:6px 0 12px;color:var(--mut);font-size:.9rem">Program nie zapisuje zdjęcia i nigdzie go nie wysyła.</p></div><button id="sV" class="main" type="button" style="margin-bottom:12px">Wklej i odczytaj</button><label for="sA">Tekst skopiowany z paska</label><textarea id="sA" style="min-height:130px"></textarea><div class="btns" style="margin:8px 0"><button id="sR">Odczytaj</button></div></div>
+  <div id="sP" hidden><div id="sZ" hidden><p class="msg ok"><b>Możesz przenieść liczby ze zdjęcia sama:</b></p><ol style="margin:8px 0;padding-left:22px"><li>Przytrzymaj palec na tekście na zdjęciu.</li><li>Wybierz „Zaznacz wszystko”, potem „Kopiuj”.</li><li>Stuknij „Wklej i odczytaj” pod zdjęciem.</li></ol><p style="margin:0 0 8px">Tekst się nie zaznacza? Zrób to samo w aplikacji Zdjęcia i wróć tutaj. Możesz też przepisać kwoty ręcznie do pól niżej, w „Pozycje z paska”.</p><img id="sG" alt="Zdjęcie paska wypłaty" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text"><p style="margin:6px 0 12px;color:var(--mut);font-size:.9rem">Program nie zapisuje zdjęcia i nigdzie go nie wysyła.</p></div><button id="sV" class="main" type="button" style="margin-bottom:12px">Wklej i odczytaj</button><label for="sA">Tekst skopiowany z paska</label><textarea id="sA" style="min-height:130px"></textarea><div class="btns" style="margin:8px 0"><button id="sR">Odczytaj</button></div></div>
   <div id="sI" role="status" style="margin-bottom:12px"></div>
   <div class="fields">
    <div><label for="yH">Zapłacone godziny za ten miesiąc</label><input id="yH" autocomplete="off"></div>
@@ -297,10 +297,10 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Wycena domu</b> (zakładka „Firma”): dodaj dom z własną nazwą, wpisz minuty według siebie, a program policzy cenę i napisze ofertę po niemiecku.</li>
   <li><b>Święta</b> zaznaczają się same. Dodatki za święta i niedziele są w „Rozliczeniu dzień po dniu”.</li>
   <li><b>Sprawdzenie miesiąca</b> na górze zbiera błędy i rzeczy podejrzane. Kliknij pozycję, żeby przejść do dnia. Program nie wie, co się naprawdę działo, więc „do sprawdzenia” nie zawsze znaczy błąd.</li>
-  <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
+  <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej albo na telefonie zdjęcie paska. Program sam odczyta kwoty i miesiąc i porówna każdą pozycję. Zdjęcie nie wychodzi z telefonu. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 2.1 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 2.3 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -718,16 +718,35 @@ function readSlip(txt,y,m){const x={},un=[],put=(f,s)=>{const n=money(s);if(n!=n
   if(f==="a5"){const t=/C\s*(\d)\s*N/i.exec(l);if(t)tar="C"+t[1]+"N";n=l.replace(/C\s*\d\s*N/i,"").match(NUM)||[]}
   const last=n[n.length-1];if(!last||!/[.,]\d\d$/.test(last)||new RegExp(last.replace(/[.]/g,"\\.")+"\\s*%?$").test(l)&&/%$/.test(l))continue;
   const q=n.length>1?n[n.length-2]:null;
-  if(f==="pw"){const s=/([\d.,]+)\s*\/\s*Std/i.exec(l);if(s)x.pr=s[1].replace(".",",");if(n.length>(s?2:1))x.ph=q.replace(".",",")}
+  if(f==="pw"){const s=/([\d.,]+)\s*\/\s*Std/i.exec(l);if(s)x.pr=s[1].replace(".",",");if(s&&/Std\.?\s*$/i.test(l))continue;if(n.length>(s?2:1))x.ph=q.replace(".",",")}
   if(f==="pq"){if(q)x.pc=q.replace(".",",");const i=monthIn(l.replace(/.*?(korrektur|nachzahlung)/i,""));if(i>=0)x.pm=key(i<=m?y:y-1,i)}
   put(f,last)}
  if(!x.pn&&x.nn)x.pn=x.nn;delete x.nn;return{x,un,tar,mon,n:Object.keys(x).length}}
 
-/* nazwy i kwoty w osobnych kolumnach: łączy je po kolei tylko wtedy, gdy jest ich dokładnie tyle samo */
-function byColumn(txt){const L=txt.slice(0,2e5).split(/\r?\n/).map(s=>s.replace(/[\u00a0\u202f\t]/g," ").trim()).filter(Boolean),N=[],A=[],H=[];
- const nm=/^(stundenlohn|grundlohn|ferien|feiertag|zuschl|überst|sonntag|vorbereitung|13|kinderz|ausbildungsz|familienz|bonus|prämie|gratif|brutto|AHV\s*[,/]|ALV|NBU|UVG|KTG|krankentag|QST|quellenst|BVG|pensionsk|vollzug|netto|spesen|auszahlung)/i;
- for(const l of L){if(/AHV\s*-?\s*(Nr|Nummer)|\b756[.\s]?\d{4}/i.test(l))continue;if(/^(CHF\s*)?[-–−]?\s*\d{1,3}(['’‘´ ]?\d{3})*[.,]\d\d$/.test(l))A.push(l.replace(/^CHF\s*/,"").replace(/[-–−\s]/g,""));else if(nm.test(l)&&!/\d[.,]\d\d$/.test(l))N.push(l);else H.push(l)}
- return N.length>4&&N.length===A.length?[...H.filter(l=>!nm.test(l)),...N.map((l,i)=>l+" CHF "+A[i])].join("\n"):null}
+/* Tekst ze zdjęcia: nazwy i kwoty bywają w osobnych kolumnach, a kropki giną. Kolejność pozycji na pasku jest stała,
+   więc kwoty układa rachunek: 8,33%, 1,5%, suma brutto, składki i netto muszą się zgadzać. Bez tego program nic nie wpisuje. */
+function byMath(txt,k){const T=txt.slice(0,2e5).replace(/[\u00a0\u202f\t]/g," ").replace(/(\d) ?[_‚·] ?(\d)/g,"$1.$2"),A=[];let cor="";
+ for(let l of T.split(/\r?\n/)){l=l.trim();if(!l||/AHV\s*-?\s*(Nr|Nummer)|\b756[.\s]?\d{4}/i.test(l))continue;if(/korrektur|nachzahl/i.test(l))cor=l;
+  const n=l.replace(/\d[\d.,\s]*(%|0\/0)/g," ").replace(/\d\d[.,]\d\d\W*Std\.?/i," "),q=/^\D*?(\d{1,3}(?:['’‘´ ]\d{3})+[.,]?\d\d|\d+[.,]\d\d|\d{4,6})\s*$/.exec(n);if(!q)continue;
+  const d=q[1].replace(/\D/g,"");A.push(+d/100)}
+ if(A.length<6||A.length>60)return null;
+ const has=e=>e.test(T),near=(a,b)=>Math.abs(a-b)<.06,opt=[[/korrektur|nachzahl/i,"pq"],[/vorbereit/i,"pv"],[/zuschl|überst|sonntag/i,"px"],[/bonus|prämie|gratif/i,"pb"]].filter(x=>has(x[0])).map(x=>x[1]).slice(0,3);let best=null;
+ const kd=money(S.dK),dn=money(S.dN),dt=money(S.dT),db=money(S.dB);
+ const tryIt=(h,a)=>{if(a<opt.length){for(const v of new Set(A.slice(0,14)))tryIt({...h,[opt[a]]:v},a+1);return}
+  const b=h.pw+(h.pq||0),pf=r2(b*.0833),pe=r2(b*.015);if(!A.some(x=>near(x,pf))||!A.some(x=>near(x,pe)))return;
+  for(const pk of new Set([0,...(kd?[kd]:[]),...A.slice(0,16)])){const g=b+(h.pv||0)+(h.px||0)+(h.pb||0)+2*pf+pe+pk,B=g-pk;if(!A.some(x=>Math.abs(x-g)<.1))continue;
+   const E=[["pw",h.pw],...["pq","pv","px"].filter(f=>h[f]).map(f=>[f,h[f]]),["pf",pf],["pe",pe],["p3",pf],...(pk?[["pk",pk]]:[]),...(h.pb?[["pb",h.pb]]:[]),["pg",g],["-",B],["a1",B*.053],["a2",B*.011],["a3",dn?B*dn/100:0,B*.04],["a4",dt?B*dt/100:0,B*.04],["a5",0,B*.2],["a6",db||0,B*.12],["a7",B*.004],["nn",0,g],["sp",0,600],["pn",0,g]];
+   /* najlepsze ułożenie kwot po kolei; liczy się zgodność z rachunkiem */
+   const n=E.length,m=A.length,D=Array.from({length:n+1},()=>Array(m+1).fill(null));D[n].fill([0,null]);
+   for(let i=n-1;i>=0;i--)for(let c=m;c>=0;c--){let z=[D[i+1][c][0]-(E[i][0]==="sp"?0:.6),[i+1,c,0]];if(c<m){const o=D[i][c+1][0]-.4;if(o>z[0])z=[o,[i,c+1,0]];const[f,e,mx]=E[i],x=A[c],w=e?(Math.abs(x-e)<.1?3:mx&&x<mx?.3:-9):x<mx?(f==="sp"?.2:1):-9,q=D[i+1][c+1][0]+w;if(q>z[0])z=[q,[i+1,c+1,1]]}D[i][c]=z}
+   const x={};let i=0,c=0;while(i<n&&D[i][c][1]){const[u,v,t]=D[i][c][1];if(t)x[E[i][0]]=A[c];i=u;c=v}
+   const ded=["a1","a2","a3","a4","a5","a6","a7"],net=x.pn||x.nn,sum=ded.every(f=>x[f])&&net&&Math.abs(g-ded.reduce((q,f)=>q+x[f],0)+(x.sp||0)-net)<.12;
+   if(!sum&&(!!pk!==has(/kinderzul/i)||!has(/brutto/i)))continue;const sc=D[0][0][0]+(sum?6:0);if(x.pw&&x.pf&&x.pe&&x.p3&&x.pg&&(!best||sc>best.sc))best={sc,x,sum}}};
+ for(const v of new Set(A.slice(0,8)))if(v>=100)tryIt({pw:v},0);
+ if(!best)return null;const x=best.x,o={},r=/(\d\d)\s?[.,]?\s?(\d\d)\W{0,3}Std/i.exec(T);for(const f in x)if(f!=="-"&&f!=="nn")o[f]=x[f].toFixed(2).replace(".",",");if(!o.pn&&x.nn)o.pn=x.nn.toFixed(2).replace(".",",");if(!best.sum)for(const f of["a3","a4","a5","a6","sp"])delete o[f];
+ if(r)o.pr=r[1]+","+r[2];const L=T.split(/\r?\n/).map(l=>l.trim()),mi=DEM.findIndex(m=>L.some(l=>new RegExp("^(Lohnabrechnung\\s+)?"+m+"(\\s+20\\d\\d)?$","i").test(l))),yr=/\b(20[2-4]\d)\b/.exec(L.filter(l=>/^(\D*\s)?20[2-4]\d$/.test(l)).join(" ")),mon=mi>=0&&yr?[+yr[1],mi]:null;
+ if(o.pq){const c=monthIn(cor.replace(/.*?(korrektur|nachzahlung)/i,"")),[y,m]=mon||[+k.slice(0,4),+k.slice(5)-1];if(c>=0)o.pm=key(c<=m?y:y-1,c)}
+ const t=/(?:QST|OST|steuer)\s*C\s*([\dIl])\s*N/i.exec(T);return{x:o,un:[],tar:t?"C"+t[1].replace(/[Il]/,"1")+"N":"",mon,n:Object.keys(o).length,sum:best.sum}}
 
 /* ---------- odczyt PDF bez internetu i bez bibliotek ---------- */
 async function inflate(b){if(typeof DecompressionStream==="undefined")throw Error("ta przeglądarka jest za stara, zaktualizuj telefon lub przeglądarkę albo wpisz kwoty ręcznie");const ds=new DecompressionStream("deflate"),w=ds.writable.getWriter(),r=ds.readable.getReader(),o=[];let n=0;w.write(b).catch(()=>{});w.close().catch(()=>{});
@@ -779,23 +798,73 @@ async function pdfText(buf){const B=new Uint8Array(buf),s=lat(B),O={};if(!s.slic
   for(const w of rows){w.p.sort((a,b)=>a.x-b.x);let t="",e=null;for(const z of w.p){if(e!=null&&z.x-e>z.k*.9)t+=" ";t+=z.t;e=z.e}out.push(t)}}
  return out.join("\n")}
 
-/* zdjęcie tylko do pokazania na ekranie: tekst zaznacza i kopiuje sam iPhone */
+/* ---------- odczyt zdjęcia w telefonie (osobny wątek, bez wysyłania) ---------- */
+const canRead=()=>/^https?:$/.test(location.protocol)&&typeof Worker==="function"&&typeof WebAssembly==="object";
+const CORE=(()=>{try{return WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]))?"tesseract-core-simd-lstm":"tesseract-core-lstm"}catch(e){return"tesseract-core-lstm"}})();
+let wk=null,wn=0;
+function ask(png,psm){return new Promise((ok,no)=>{if(!wk)wk=new Worker("odczyt.js");const id=++wn,w=wk,end=()=>{clearTimeout(t);w.removeEventListener("message",h);w.removeEventListener("error",b)},
+  stop=m=>{end();w.terminate();if(wk===w)wk=null;no(Error(m))},h=e=>{if(e.data.id!==id)return;if(e.data.err)return stop(e.data.err);end();ok(String(e.data.text||""))},b=()=>stop("brak plików do odczytu, włącz na chwilę internet"),t=setTimeout(()=>stop("trwa za długo"),90000);
+ w.addEventListener("message",h);w.addEventListener("error",b);w.postMessage({id,png,psm,core:CORE},[png])})}
+/* o ile stopni krzywo leży tekst: przy dobrym kącie wiersze są najwyraźniej oddzielone od przerw */
+function skew(img,rot){const nw=img.naturalWidth,nh=img.naturalHeight,q=rot%180,w=600,h=Math.min(1400,Math.round(q?nw*w/nh:nh*w/nw)),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d",{willReadFrequently:true});x.translate(w/2,h/2);x.rotate(rot*Math.PI/180);const a=q?h:w,b=q?w:h;x.drawImage(img,-a/2,-b/2,a,b);
+ const p=x.getImageData(0,0,w,h).data,P=[];for(let y=4;y<h-4;y++)for(let i=30;i<w-30;i++){const o=4*(y*w+i),d=(p[o-4*w*4+1]+p[o+4*w*4+1])/2-p[o+1];if(d>22)P.push(i-w/2,y-h/2,Math.min(d,70))}
+ const sc=g=>{const t=Math.tan(g*Math.PI/180),H=new Float64Array(h+200);for(let i=0;i<P.length;i+=3){const y=Math.round(P[i+1]-P[i]*t+h/2+100);if(y>=0&&y<H.length)H[y]+=P[i+2]}let v=0;for(let i=1;i<H.length;i++)v+=(H[i]-H[i-1])**2;return v};
+ let g=0,m=-1;for(let k=-8;k<=8;k+=.5){const v=sc(k);if(v>m){m=v;g=k}}const g0=g;for(let k=g0-.4;k<=g0+.4;k+=.1){const v=sc(k);if(v>m){m=v;g=k}}c.width=c.height=0;return g}
+/* obrót, szarość i wyrównanie światła: jasność punktu dzielona przez jasność kartki wokół niego */
+async function prep(img,w,rot){const nw=img.naturalWidth,nh=img.naturalHeight,q=rot%180,sk=skew(img,rot),iw=q?nh:nw,ih=q?nw:nh;if(!iw||!ih)throw Error("puste zdjęcie");const h=Math.min(4200,Math.round(ih*w/iw)),c=document.createElement("canvas");c.width=w;c.height=h;
+ const x=c.getContext("2d",{willReadFrequently:true});x.fillStyle="#fff";x.fillRect(0,0,w,h);x.imageSmoothingQuality="high";x.save();x.translate(w/2,h/2);x.rotate((rot-sk)*Math.PI/180);const a=q?h:w,b=q?w:h;x.drawImage(img,-a/2,-b/2,a,b);x.restore();
+ const d=x.getImageData(0,0,w,h),p=d.data,g=new Float32Array(w*h),I=new Float64Array((w+1)*(h+1)),R=Math.round(w/45);for(let i=0;i<w*h;i++)g[i]=p[4*i]*.3+p[4*i+1]*.59+p[4*i+2]*.11;
+ for(let y=0;y<h;y++){let s=0;for(let i=0;i<w;i++){s+=g[y*w+i];I[(y+1)*(w+1)+i+1]=I[y*(w+1)+i+1]+s}}
+ for(let y=0;y<h;y++){const t=Math.max(0,y-R),u=Math.min(h,y+R);for(let i=0;i<w;i++){const l=Math.max(0,i-R),k=Math.min(w,i+R),m=(I[u*(w+1)+k]-I[t*(w+1)+k]-I[u*(w+1)+l]+I[t*(w+1)+l])/((k-l)*(u-t))||1,o=4*(y*w+i);p[o]=p[o+1]=p[o+2]=Math.max(0,Math.min(255,(g[y*w+i]/m-.45)*510))}}
+ x.putImageData(d,0,0);const f=await new Promise(z=>c.toBlob(z,"image/png"));c.width=c.height=0;if(!f)throw Error("za mało pamięci");return f.arrayBuffer()}
+/* Z kilku odczytów wybiera kwoty, przy których zgadza się cały rachunek paska. Pewność daje dopiero suma brutto i kwota na rękę. */
+function settle(Q){const V={},put=(f,v)=>{const n=money(v);if(n!=null){(V[f]=V[f]||new Map).set(n,((V[f].get(n))||0)+1)}},C=f=>V[f]?[...V[f]].sort((a,b)=>b[1]-a[1]).slice(0,4).map(a=>a[0]):[],near=(a,b)=>Math.abs(a-b)<.06;
+ for(const q of Q)for(const f in q.x)if(f!=="pm")put(f,q.x[f]);
+ const opt=(f,a=[])=>{const n=Q.filter(q=>q.x[f]).length,o=[...new Set([...C(f),...a])];return n?[...o,null]:[null]},kd=money(S.dK),dn=money(S.dN),dt=money(S.dT),db=money(S.dB),G=C("pg"),N=C("pn");let best=null;
+ for(const pw of C("pw"))for(const pq of opt("pq"))for(const pv of opt("pv"))for(const px of opt("px"))for(const pb of opt("pb"))for(const pk of opt("pk",kd?[kd]:[])){
+  const b=pw+(pq||0),pf=r2(b*.0833),pe=r2(b*.015),g=b+(pv||0)+(px||0)+(pb||0)+(pk||0)+2*pf+pe,pg=G.find(v=>near(v,g));if(pg==null||!C("pf").concat(C("p3")).some(v=>near(v,pf)))continue;
+  const B=g-(pk||0),rd=(f,e)=>{const c=C(f),z=c.find(v=>near(v,e));return z!=null?z:e},miss=[pq,pv,px,pb,pk].filter((v,i)=>v==null&&V[["pq","pv","px","pb","pk"][i]]).length;
+  const D=[["a1",B*.053],["a2",B*.011],["a3",dn&&B*dn/100],["a4",dt&&B*dt/100],["a5"],["a6",db],["a7",B*.004]].map(([f,e])=>{const c=C(f);return[f,[...c.map((v,i)=>[v,e&&near(v,e)?0:i+1]),...(e&&!c.some(v=>near(v,e))?[[r2(e),2]]:[])]]});
+  const sp=[[0,0],...C("sp").map(v=>[v,1])];let hit=null;
+  const go=(i,sum,x,c)=>{if(hit&&c>=hit.c)return;if(i===D.length){for(const[s,k]of sp)for(const[j,n]of N.entries())if(near(pg-sum+s,n)&&(!hit||c+k+j<hit.c))hit={c:c+k+j,x:{...x,...(s?{sp:s}:{}),pn:n}};return}for(const[v,k]of D[i][1])go(i+1,sum+v,{...x,[D[i][0]]:v},c+k)};
+  if(D.every(d=>d[1].length))go(0,0,{},0);
+  const x={pw,pq,pv,px,pb,pk,pf:rd("pf",pf),pe:rd("pe",pe),p3:rd("p3",pf),pg,...(hit?hit.x:{a1:rd("a1",B*.053),a2:rd("a2",B*.011),a7:rd("a7",B*.004),pn:N[0]})},sc=(hit?100-hit.c:0)-3*miss;if(!best||sc>best.sc)best={sc,x,sum:!!hit}}
+ if(!best)return null;const o={},fix=[];for(const f in best.x){const v=best.x[f];if(v==null)continue;o[f]=v.toFixed(2).replace(".",",");if(V[f]&&!V[f].has(v))fix.push(f)}
+ const top=L=>{const m=new Map;L.forEach(v=>m.set(v,(m.get(v)||0)+1));return[...m].sort((a,b)=>b[1]-a[1]).map(a=>a[0])},pr=top(Q.map(q=>q.x.pr).filter(v=>money(v)>10&&money(v)<100))[0];if(pr)o.pr=pr;
+ const u=money(o.pr)||basis();for(const[a,h]of[["pw","ph"],["pq","pc"]])if(o[a]){const v=top(Q.map(q=>q.x[h]).filter(Boolean)).find(v=>u&&Math.abs(money(v)*u-money(o[a]))<.03);if(v)o[h]=v}
+ if(o.pq){const m=top(Q.map(q=>q.x.pm).filter(Boolean))[0];if(m)o.pm=m}
+ const mo=top(Q.filter(q=>q.mon).map(q=>q.mon.join()))[0];return{x:o,un:[],tar:top(Q.map(q=>q.tar).filter(Boolean))[0]||"",mon:mo?mo.split(",").map(Number):null,n:Object.keys(o).length,sum:best.sum,fix}}
+const parse=t=>{t=t.replace(/(QST|OST)\s*C\s*[Il1]\s*i?\s*N/i,"QST C1N").split("\n").map(l=>l.replace(/(\d)[\s_‚·,]{1,2}(\d\d)\W{0,3}$/,"$1.$2").replace(/(\d\.\d\d)\D{1,4}$/,"$1")).join("\n");const k=key(Y,M),a=readSlip(t,Y,M),b=byMath(t,k),c=/(\d\d)\s?[.,]?\s?(\d\d)\s*\/?\s*S[t1]d/i.exec(t);if(c)a.x.pr=c[1]+","+c[2];return b&&b.sum?[a,b]:[a]};
+async function ocr(img,tell){const Q=[];let rot=0,r=null;const one=async(w,psm,a)=>parse(await ask(await prep(img,w,a),psm)),n=q=>q[0].n;
+ tell("Czytam zdjęcie…");let q=await one(1600,4,0);
+ if(n(q)<6)for(const a of[90,270,180]){tell("Czytam zdjęcie, próbuję je obrócić…");const z=await one(1600,4,a);if(n(z)>n(q)){q=z;rot=a}if(n(q)>9)break}
+ Q.push(...q);r=settle(Q);for(const[w,p]of[[2200,4],[1600,6],[2200,6],[1300,4]]){if(r&&r.sum&&(r.mon||Q.length>4))break;tell("Czytam zdjęcie jeszcze raz, dokładniej…");Q.push(...await one(w,p,rot));r=settle(Q)}
+ return r}
+async function readPhoto(f,nm){const tell=t=>$("sI").replaceChildren(el("div","msg ok",t+" To trwa kilkanaście sekund. Nie zamykaj programu."));photo(f);const g=$("sG");$("sP").hidden=true;tell("Czytam zdjęcie…");
+ try{try{await g.decode()}catch(e){throw Error("nie da się otworzyć tego zdjęcia, zrób zrzut ekranu zdjęcia i dodaj zrzut")}
+  const r=await ocr(g,tell);if(!r)throw Error("kwoty są nieczytelne albo rachunek się nie zgadza");if(!r.mon){photo(null);return{ok:false,ask:r,nm,t:nm+"kwoty są odczytane, ale nie widać, z którego miesiąca jest pasek. Wybierz go niżej, wtedy je zapiszę."}}const o=takeSlip("",nm,r);photo(null);return o}
+ catch(e){if(phU){$("sP").hidden=false;$("sZ").hidden=false}return{ok:false,t:nm+"nie udało się pewnie odczytać zdjęcia ("+(e.message||"błąd")+"), więc nic nie zmieniłem. Zrób nowe zdjęcie prosto z góry, w dobrym świetle, tak żeby kartka wypełniała cały ekran. Możesz też skopiować tekst ze zdjęcia, tak jak opisano wyżej."}}}
+/* zdjęcie tylko do pokazania na ekranie */
 let phU="";function photo(f){if(phU)URL.revokeObjectURL(phU);phU=f?URL.createObjectURL(f):"";const g=$("sG");$("sZ").hidden=!f;if(!f){g.removeAttribute("src");return}
  g.onerror=()=>{if(!phU)return;photo(null);slipDone([{ok:false,t:"Nie da się pokazać tego zdjęcia. Zrób zrzut ekranu tego zdjęcia i dodaj zrzut."}])};g.src=phU;$("sP").hidden=false;$("sZ").scrollIntoView({block:"start"})}
 /* zapisuje odczytany pasek do właściwego miesiąca */
-function takeSlip(txt,nm){let r=readSlip(txt,Y,M),col=false;if(r.n<5){const j=byColumn(txt),q=j&&readSlip(j,Y,M);if(q&&q.n>r.n){r=q;col=true}}
+function takeSlip(txt,nm,pre){let r=pre||readSlip(txt,Y,M),col=false;if(!pre)if(r.n<14||!r.x.pg||!r.x.pn){const q=byMath(txt,key(Y,M));if(q&&(q.n>r.n||q.sum)){r=q;col=true}}
  /* brak liczby godzin: kwota przez stawkę, ale tylko gdy wychodzi pełna ćwiartka */
- const gh=(a,b)=>{const u=money(r.x.pr)||basis(),v=money(r.x[a]),z=u&&v!=null?v/u:0,t=Math.round(z*4)/4;if(!r.x[b]&&t>0&&Math.abs(t*u-v)<.03){r.x[b]=String(t).replace(".",",");return true}return false},guess=[gh("pw","ph"),gh("pq","pc")].some(Boolean);if(!r.x.pg&&!r.x.pn&&!r.x.pw)return{ok:false,t:nm+"nie znalazłem tu pozycji paska. Wpisz kwoty ręcznie albo wklej tekst."};
- const y=r.mon?r.mon[0]:Y,m=r.mon?r.mon[1]:M,k=key(y,m),o=S.months[k]||{boss:"",note:""};PF.forEach(f=>o[f]="");o.pm="";Object.assign(o,r.x);o.t=Date.now();S.months[k]=o;save();
+ const gh=(a,b)=>{const u=money(r.x.pr)||basis(),v=money(r.x[a]),z=u&&v!=null?v/u:0,t=Math.round(z*4)/4;if(!r.x[b]&&t>0&&Math.abs(t*u-v)<.03){r.x[b]=String(t).replace(".",",");return true}return false},guess=[gh("pw","ph"),gh("pq","pc")].some(Boolean);if(!r.x.pg&&!r.x.pn&&!r.x.pw||col===false&&r.n<5&&txt.split(/\n/).length>12)return{ok:false,t:nm+"nie udało się pewnie odczytać kwot, więc nic nie zmieniłem. Zrób zdjęcie prosto z góry, w dobrym świetle, albo wpisz kwoty ręcznie niżej, w „Pozycje z paska”."};
+ const y=r.mon?r.mon[0]:Y,m=r.mon?r.mon[1]:M,k=key(y,m),o=S.months[k]||{boss:"",note:""},was={...o};PF.forEach(f=>o[f]="");o.pm="";Object.assign(o,r.x);if(pre&&!r.sum&&was.pg&&money(was.pg)===money(o.pg))PF.forEach(f=>{if(!o[f]&&was[f])o[f]=was[f]});if(!o.pm&&was.pm&&o.pq&&money(was.pq)===money(o.pq))o.pm=was.pm;o.t=Date.now();S.months[k]=o;save();
  const w=[];if(r.un.length)w.push("Nie rozpoznałem: "+r.un.slice(0,5).join("; ")+".");if(r.tar&&taxOf(k)&&r.tar!==taxOf(k))w.push("Na pasku jest taryfa "+r.tar+", a w Ustawieniach dla tego miesiąca "+taxOf(k)+".");
- if(col)w.push("Tekst był skopiowany kolumnami, więc sam połączyłem nazwy z kwotami. Porównaj każdą pozycję ze zdjęciem.");if(guess)w.push("Liczbę godzin wyliczyłem z kwoty i stawki.");
+ if(pre){w.push(r.sum?"Suma brutto i kwota na rękę się zgadzają.":"Suma brutto się zgadza, ale potrąceń nie jestem pewien. Uzupełnij puste pola ręcznie.");const F=r.fix.map(f=>(LN.find(l=>l[0]===f)||["",f])[1]);if(F.length)w.push("Niewyraźne na zdjęciu, więc wyliczone z rachunku: "+F.join(", ")+".")}
+ if(col)w.push("Tekst ze zdjęcia był pomieszany, więc ułożyłem kwoty według rachunku na pasku. "+(r.sum?"Suma brutto i kwota na rękę się zgadzają.":"Części potrąceń nie jestem pewien, więc zostawiłem je puste. Wpisz je ręcznie."));if(guess)w.push("Liczbę godzin wyliczyłem z kwoty i stawki.");
  if(!r.mon)w.push("Na pasku nie ma nazwy miesiąca, więc zapisałem go w tym, który jest otwarty.");if(!r.x.ph)w.push("Nie odczytałem liczby godzin, wpisz ją ręcznie.");
  return{ok:true,y,m,k,pc:hrs(o.pc)||0,t:nm+"odczytano pasek za "+PLM[m].toLowerCase()+" "+y+". Sprawdź, czy kwoty są takie same jak na papierze. "+w.join(" ")}}
 async function slipFiles(F){const R=[];for(const f of[...F].slice(0,24)){const nm=f.name+": ";try{
-  if(/^image\//.test(f.type)||/\.(jpe?g|png|heic)$/i.test(f.name)){if(f.size>4e7)R.push({ok:false,t:nm+"zdjęcie jest za duże."});else photo(f)}
+  if(/^image\//.test(f.type)||/\.(jpe?g|png|heic)$/i.test(f.name)){if(f.size>4e7)R.push({ok:false,t:nm+"zdjęcie jest za duże."});else if(canRead())R.push(await readPhoto(f,nm));else photo(f)}
   else if(f.size>1e7)R.push({ok:false,t:nm+"plik jest za duży."});else R.push(takeSlip(await pdfText(await f.arrayBuffer()),nm))}catch(e){R.push({ok:false,t:nm+"nie da się odczytać ("+(e.message||"błąd")+")."})}}
  slipDone(R)}
-function slipDone(R){const g=R.filter(r=>r.ok).pop();if(g){Y=g.y;M=g.m;render()}$("sI").replaceChildren(...R.map(r=>el("div","msg "+(r.ok?"ok":"bad"),r.t)),...R.filter(r=>r.pc).map(askCor))}
+function slipDone(R){const g=R.filter(r=>r.ok).pop();if(g){Y=g.y;M=g.m;render()}$("sI").replaceChildren(...R.map(r=>el("div","msg "+(r.ok?"ok":"bad"),r.t)),...R.filter(r=>r.ask).map(askMon),...R.filter(r=>r.pc).map(askCor))}
+function askMon(r){const d=el("div","cs"),s=el("select"),b=el("button","main","Zapisz pasek"),l=el("label","","Z którego miesiąca jest pasek?"),g=el("div","btns"),op=(v,t)=>{const o=el("option","",t);o.value=v;s.append(o)},n=new Date();op("","wybierz");for(let i=0;i<18;i++){const q=new Date(n.getFullYear(),n.getMonth()-i,1),k=key(q.getFullYear(),q.getMonth()),h=S.months[k];op(k,mName(k)+(h&&h.pg?" (ma już pasek)":""))}
+ s.id="am_"+(++wn);l.htmlFor=s.id;b.type="button";g.append(b);d.append(el("b","","Do wypłaty: "+(r.ask.x.pn||"?")+" CHF, godziny: "+(r.ask.x.ph||"?")),l,s,g);
+ b.onclick=()=>{if(!s.value){s.focus();return}const y=+s.value.slice(0,4),m=+s.value.slice(5)-1,x=r.ask.x;r.ask.mon=[y,m];if(x.pm){const c=+x.pm.slice(5)-1;x.pm=key(c<=m?y:y-1,c)}slipDone([takeSlip("",r.nm,r.ask)])};return d}
 function askCor(r){const x=S.months[r.k],d=el("div","cs"),s=el("select"),b=el("button","main","Potwierdź"),l=el("label","","Za który miesiąc?"),g=el("div","btns"),op=(v,t)=>{const o=el("option","",t);o.value=v;s.append(o)};op("","wybierz");for(let i=1;i<13;i++){const q=new Date(r.y,r.m-i,1),k=key(q.getFullYear(),q.getMonth());op(k,mName(k))}
  s.value=x.pm||"";s.id="ac_"+r.k;l.htmlFor=s.id;b.type="button";g.append(b);d.append(el("b","","Na pasku za "+mName(r.k)+" jest korekta: "+hm(r.pc)+" h"),el("p","",x.pm?"Program odczytał miesiąc z paska. Sprawdź, czy się zgadza.":"Pasek nie mówi, za który miesiąc. Wybierz go."),l,s,g);
  b.onclick=()=>{if(!s.value){s.focus();return}x.pm=s.value;x.t=Date.now();save();payFill(S.months[key(Y,M)]||{});refresh();const c=caseOf("h",x.pm);d.replaceChildren(el("p","msg ok","Zapisane. "+PLM[+x.pm.slice(5)-1]+" "+x.pm.slice(0,4)+": "+(c?told(c):"brak wpisanych godzin.")))};return d}
@@ -1053,7 +1122,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 2.1, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 2.3, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
@@ -1090,7 +1159,7 @@ window.addEventListener("unhandledrejection",e=>info("bad","W programie wystąpi
 for(const b of $("fU").children)b.onclick=()=>{SUB=b.dataset.u;firTab();scrollTo(0,0)};
 slipBuild();load();render();if(!storeOk)noStore();else if(broken)info("bad","Zapisane dane są uszkodzone, więc karta jest pusta. Wczytaj ostatnią kopię. Uszkodzony zapis został zachowany w przeglądarce.");else if(!Object.keys(S.days).length&&!S.name)info("warn","Masz już dane na innym urządzeniu? Kliknij „Wczytaj kopię”. Jeśli zaczynasz od zera, wpisz imię i stawkę w zakładce „Więcej”.");else remind();
 if(matchMedia("(max-width:1000px)").matches){const t=document.querySelector(".today");if(t)t.scrollIntoView({block:"center"})}
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage(CORE)).catch(()=>{})}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body>
