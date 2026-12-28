@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#0d3b36">
 <!-- Program łączy się tylko ze swoją stroną, żeby pobrać nowszą wersję. Wpisów nigdzie nie wysyła. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-CTHchQirqv3VJiFTnZf9021wdkDul0CyCJtAalftZuA='; img-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' blob:; style-src 'unsafe-inline'; script-src 'sha256-nnamIoLLLpiA8OMZTlMNNc8Lis6agbe/3y+F/zK1f6s='; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Karta pracy</title>
 <meta name="robots" content="noindex">
@@ -169,6 +169,9 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
 @media(max-width:1000px){.cn:not(.two):not(.pc){grid-template-columns:1fr 1.3fr}.cn:not(.two):not(.pc)>span:first-child{grid-column:1/-1}.cnh{display:none!important}.f2{display:block}#fT th{white-space:normal}#fT th,#fT td,#fY th,#fY td{padding:7px 5px}.tabs button{font-size:.66rem;padding:6px 0;min-width:0}}
 .clr{display:block;margin-top:5px;padding:4px 10px;min-height:36px;font-size:.82rem;color:var(--bad);border-color:#e3c4c0;background:#fff}.clr[hidden]{display:none}
 .sug{border-top:1px solid var(--line);padding:10px 0;display:flex;gap:10px;align-items:flex-start}.sug p{margin:0;flex:1;white-space:pre-wrap;overflow-wrap:anywhere}.sug small{display:block;color:var(--mut)}#sgt{width:100%;min-height:96px;font:inherit;padding:10px}
+.bal{margin:0 0 10px}.bal>div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}.bal>div+div{border-top:1px solid var(--line)}.bal span{color:var(--mut)}.bal b{text-align:right;font-weight:600}.bal small{display:block;font-weight:400;color:var(--mut)}.bal .t span,.bal .t b{color:var(--acc);font-weight:700;font-size:1.08rem}.bal .t b{white-space:nowrap}
+#due{border-left:6px solid var(--warn)}#due p{margin:0 0 10px}#cBox details{margin-top:14px}
+.cs{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0 0}.cs>b{display:block;font-size:1.05rem}.cs p{margin:6px 0 0}.cs .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.cs label{display:block;margin:10px 0 4px}.cs select,.cs input{width:100%;min-height:44px}.cs.x>p,.cs.x>b{text-decoration:line-through;color:var(--mut)}.cs.x>p.k{text-decoration:none}
 @media(prefers-reduced-motion:no-preference){button,.day{transition:background-color .15s,border-color .15s}}
 @page{size:A4 portrait;margin:11mm}
 @media print{
@@ -192,15 +195,19 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
  </header>
  <div class="tabs" id="tabs" role="tablist" aria-label="Działy"><button role="tab" data-g="dni" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h3'/></svg><span>Godziny</span><i id="ndni"></i></button><button role="tab" data-g="pay" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 7h18v11H3z'/><circle cx='12' cy='12.5' r='2.6'/><path d='M6.5 10v.1M17.5 15v.1'/></svg><span>Zarobki</span></button><button role="tab" data-g="kon" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M6 3h9l4 4v14H6zM9 13l2.2 2.2L15.5 11'/></svg><span>Kontrola</span><i id="nkon"></i></button><button role="tab" data-g="rok" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 20h16M7 20v-7M12 20V6M17 20v-10'/></svg><span>Rok</span></button><button role="tab" data-g="ust" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 7h9M17 7h3M4 17h3M11 17h9'/><circle cx='15' cy='7' r='2'/><circle cx='9' cy='17' r='2'/></svg><span>Więcej</span></button><button role="tab" data-g="fir" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 11l8-6 8 6v9H4zM10 20v-5h4v5'/></svg><span>Firma</span></button></div>
  <div id="info" role="status"></div>
+ <div class="box" data-t="dni" id="due" hidden><div id="dueT" class="bal"></div><button id="dueB" type="button">Zobacz i oznacz</button></div>
  <details class="box" data-t="dni" id="chk"><summary id="chkh"></summary><ul id="chkl"></ul></details>
  <div class="box" data-t="dni" data-days>
   <div class="head"><span style="padding-left:10px">Dzień</span><span>Od – do</span><span>Pauza (min)</span><span>Stracone (min)</span><span>Dodatkowe (min)</span><span>Uwagi</span><span>Do zapłaty</span></div>
   <div id="days"></div>
  </div>
  <div class="box" data-t="pay"><details id="pd" open><summary id="ph"></summary>
-  <p>Szacunek brutto, przed składkami i podatkiem. „Za godziny” to godziny razy stawka z umowy. Dodatki to najwyższe kwoty według układu zbiorowego. Dodatek za nadgodziny od 42 do 50 h należy się, jeśli nie zostaną odebrane wolnym do 30 kwietnia następnego roku.</p>
+  <p>Szacunek brutto, przed składkami i podatkiem. „Za godziny” to godziny razy stawka z umowy. Dodatki to najwyższe kwoty według układu zbiorowego. Same nadgodziny są już zapłacone zwykłą stawką. Chodzi o brakujący dodatek 25%. Układ (art. 7.2) pozwala wypłacić go dopiero po 30 kwietnia następnego roku.</p>
   <div id="pt" class="tb"></div></details></div>
  <div class="box" data-t="dni"><h2>Podsumowanie miesiąca</h2><div class="sum" id="sum"></div></div>
+ <div class="box" data-t="kon" id="cBox"><h2>Sprawy do rozliczenia</h2><div id="cSum" class="bal"></div><div id="cO"></div>
+  <details id="cLd"><summary id="cLh"></summary><div id="cL"></div></details>
+  <details id="cAd"><summary id="cAh"></summary><p>Kiedy i gdzie co zostało rozliczone. Wpisy zostają tu na stałe i są w każdej kopii.</p><button id="cAc" type="button">Kopiuj archiwum</button><div id="cA"></div></details></div>
  <div class="box" data-t="kon"><h2>Kontrola z kartą szefowej</h2>
   <div class="fields">
    <div><label for="boss">Suma godzin od szefowej (207,5 albo 193:20)</label><input id="boss" autocomplete="off"></div>
@@ -211,8 +218,8 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
    <div class="kh"><span>Dzień</span><span>Z wpisów</span><span>Total</span><span>min.</span><span>Pauza</span><span>Wynik</span></div><div id="krows"></div></details></div>
  <div class="box" data-t="kon"><h2>Pasek wypłaty (Lohnabrechnung)</h2>
   <p>Wczytaj PDF z paskiem albo wpisz kwoty. Możesz wybrać kilka plików naraz. Program zapisuje same kwoty, plik zostaje u Ciebie i nigdzie nie jest wysyłany.</p>
-  <div class="btns" style="margin-bottom:10px"><button id="sF" class="main">Wczytaj pasek (PDF)</button><button id="sT">Wklej tekst</button><button id="sX">Wyczyść pasek</button><input id="sf" type="file" accept=".pdf,application/pdf,image/*" multiple hidden></div>
-  <div id="sP" hidden><label for="sA">Tekst skopiowany z paska</label><textarea id="sA" style="min-height:130px"></textarea><div class="btns" style="margin:8px 0"><button id="sR">Odczytaj</button></div></div>
+  <div class="btns" style="margin-bottom:10px"><button id="sF" class="main">Wczytaj pasek (PDF albo zdjęcie)</button><button id="sT">Wklej tekst</button><button id="sX">Wyczyść pasek</button><input id="sf" type="file" accept=".pdf,application/pdf,image/*" multiple hidden></div>
+  <div id="sP" hidden><div id="sZ" hidden><p class="msg ok"><b>Zdjęcie jest dodane.</b> Teraz przenieś z niego liczby:</p><ol style="margin:8px 0;padding-left:22px"><li>Przytrzymaj palec na tekście na zdjęciu.</li><li>Wybierz „Zaznacz wszystko”, potem „Kopiuj”.</li><li>Stuknij „Wklej i odczytaj” pod zdjęciem.</li></ol><p style="margin:0 0 8px">Tekst się nie zaznacza? Zrób to samo w aplikacji Zdjęcia i wróć tutaj. Możesz też przepisać kwoty ręcznie do pól niżej, w „Pozycje z paska”.</p><img id="sG" alt="Zdjęcie paska wypłaty" style="display:block;width:100%;border:1px solid var(--line);border-radius:10px;-webkit-user-select:text;user-select:text"><p style="margin:6px 0 12px;color:var(--mut);font-size:.9rem">Program nie zapisuje zdjęcia i nigdzie go nie wysyła.</p></div><button id="sV" class="main" type="button" style="margin-bottom:12px">Wklej i odczytaj</button><label for="sA">Tekst skopiowany z paska</label><textarea id="sA" style="min-height:130px"></textarea><div class="btns" style="margin:8px 0"><button id="sR">Odczytaj</button></div></div>
   <div id="sI" role="status" style="margin-bottom:12px"></div>
   <div class="fields">
    <div><label for="yH">Zapłacone godziny za ten miesiąc</label><input id="yH" autocomplete="off"></div>
@@ -227,7 +234,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <div id="lbox" hidden><p id="lwarn" class="msg warn"></p><label for="ltxt" style="margin-top:10px">Po niemiecku</label><textarea id="ltxt" lang="de"></textarea><p class="pl" id="lpl"></p></div></div>
  <div class="box" data-t="rok"><details><summary id="hlh"></summary><p>Święta ustawowe w kantonie Argowia, okręg Baden. Program liczy je sam na każdy rok.</p><ul id="hl"></ul><p id="hls"></p></details></div>
  <div class="box" data-t="pay"><details id="gd"><summary id="gh"></summary>
-  <p>Według układu zbiorowego dla sprzątania (GAV 2026–2029). To kwoty brutto do wyjaśnienia, a nie gotowe roszczenie: program nie wie, co było już wypłacone lub odebrane wolnym.</p>
+  <p>Według układu zbiorowego dla sprzątania (GAV 2026–2029). To kwoty brutto do wyjaśnienia, a nie gotowe roszczenie: program nie wie, co było już wypłacone.</p>
   <ul id="gl"></ul><details style="margin-top:10px"><summary>Tygodnie ponad 42 godziny</summary><ul id="gw"></ul></details></details></div>
  <div class="seg" id="fU"><button data-u="fi">Praca czy firma?</button><button data-u="wy">Wycena domu</button></div>
  <div class="fw" id="fW">
@@ -281,9 +288,11 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Na papierowej karcie:</b> niczego nie przeliczasz. Wpisujesz w programie prawdziwe godziny i minuty, a pod dniem masz gotowe liczby do kolumn Total, min. i Pause. Przepisz je tak, jak stoją. Gdzie jest „puste”, nic nie wpisuj. Pauza 0,25 +10 to kwadrans i 10 minut, czyli 25 minut.</li>
   <li><b>Stracone:</b> minuty odjęte z własnej winy (na karcie szefowej „−10”).</li>
   <li><b>Dodatkowe:</b> minuty pracy poza godzinami od–do, np. 10 za pranie ścierek w biurze. Doliczają się do czasu pracy i do zapłaty. Możesz je wpisać później, gdy karta na ten dzień jest już wypełniona. Total, min. i pauza zostają bez zmian. Dodatkowe minuty mają osobne pole na ekranie i osobną kolumnę „Zusatz” na wydruku. Na papierowej karcie dopisz je obok, w zapisie szefowej, np. 35 minut to „0,50 +5”.</li>
+  <li><b>Sprawy do rozliczenia</b> są w zakładce „Kontrola”. Widać tam brakujące godziny i dodatki, a osobno to, co szefowa zapłaciła za dużo. Każdą sprawę możesz oznaczyć jako rozliczoną, odłożyć na później albo zamknąć. Archiwum pamięta, kiedy i gdzie.</li>
+  <li><b>Dodatek za urlop 8,33%</b> (Ferienentschädigung) to zapłata za 4 tygodnie urlopu, wypłacana co miesiąc razem z godzinami. Te pieniądze warto odkładać na czas urlopu. Układ (art. 15.3) mówi, że przy stałej pracy szefowa powinna wypłacać je dopiero wtedy, gdy masz urlop.</li>
   <li><b>Do zapłaty</b> = godziny od–do − pauza − stracone + dodatkowe, liczone co do minuty.</li>
   <li><b>Sposób szefowej:</b> każdy dzień w dół do kwadransa (Total), reszta minut osobno (min.), a na koniec miesiąca minuty i pauzy zaokrąglone do kwadransa.</li>
-  <li><b>Szczegóły dnia</b> pojawiają się pod wpisanymi godzinami. Nadgodziny liczą się od poniedziałku do niedzieli, dopiero ponad 42 h. Wynik tygodnia jest ostateczny, gdy wpisane są wszystkie dni. Zwykłe nadgodziny szefowa może oddać wolnym do 30 kwietnia, dlatego przy dodatkach jest „do”.</li>
+  <li><b>Szczegóły dnia</b> pojawiają się pod wpisanymi godzinami. Nadgodziny liczą się od poniedziałku do niedzieli, dopiero ponad 42 h. Wynik tygodnia jest ostateczny, gdy wpisane są wszystkie dni. Przy dodatkach jest „do”, bo to najwyższe kwoty według układu.</li>
   <li><b>Firma:</b> symulacja własnej działalności. Przesuwaj suwaki, a program policzy, ile zostałoby na rękę za te same godziny co w wybranym miesiącu. Stawki to cena brutto dla klienta. Nie zmienia to wpisanych godzin.</li>
   <li><b>Wycena domu</b> (zakładka „Firma”): dodaj dom z własną nazwą, wpisz minuty według siebie, a program policzy cenę i napisze ofertę po niemiecku.</li>
   <li><b>Święta</b> zaznaczają się same. Dodatki za święta i niedziele są w „Rozliczeniu dzień po dniu”.</li>
@@ -291,7 +300,7 @@ html body input[type=range]{accent-color:var(--acc);padding:0;border:0;backgroun
   <li><b>Pasek wypłaty:</b> wczytaj PDF od szefowej. Program sam rozpozna miesiąc i porówna każdą pozycję. Zawsze porównaj odczytane kwoty z paskiem.</li>
   <li><b>Prace rozliczane osobno,</b> np. przygotowanie aut: zapisz datę i godziny w „Uwagach”, nie w godzinach od–do. Na pasku mają własną pozycję.</li>
   <li><b>Dane</b> są tylko w tej przeglądarce, na tym urządzeniu. Raz w tygodniu kliknij „Zapisz kopię”. Tym samym plikiem przeniesiesz dane na drugie urządzenie: „Wczytaj kopię” łączy dane, a przy tym samym dniu zostaje nowszy wpis.</li>
- </ul><p>Wersja 2.0 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
+ </ul><p>Wersja 2.1 z 28.12.2026. To pomoc w sprawdzaniu, nie porada prawna.</p></details></div>
 </main>
 <div id="view" role="dialog" aria-label="Podgląd karty">
  <div class="bar"><div class="in"><strong id="vname"></strong><div class="btns"><button id="vprint" class="main">Drukuj / zapisz PDF</button><button id="vclose">Wróć do karty</button></div></div><div id="vwarn" class="in"></div></div>
@@ -309,7 +318,7 @@ const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=nu
 /* wartości na start; w wersji publicznej puste (usuwa je zbuduj-iphone.py) */
 const DEF={name:"",rate:"",start:""};
 const DF=["dN","dT","dB","dK","q1","qd","q2"],PF=["ph","pc","pr","pw","pq","pv","px","pf","pe","p3","pk","pb","pg","a1","a2","a3","a4","a5","a6","a7","sp","pn"];
-const blank=()=>{const r={v:1,name:DEF.name,rate:DEF.rate,start:DEF.start,t:0,mail:"",sug:[],days:{},months:{}};DF.forEach(f=>r[f]=DEF[f]||"");return r};
+const blank=()=>{const r={v:1,name:DEF.name,rate:DEF.rate,start:DEF.start,t:0,mail:"",sug:[],cs:{},days:{},months:{}};DF.forEach(f=>r[f]=DEF[f]||"");return r};
 
 /* ---------- święta ustawowe: kanton Argowia, okręg Baden (bez Bergdietikon) ----------
    Źródło: ag.ch, Merkblatt „Gesetzliche Feiertage im Kanton Aargau”. 1 maja nie jest świętem ustawowym. */
@@ -385,7 +394,7 @@ const str=(x,n)=>typeof x==="string"?x.slice(0,n):"";
 const num=x=>typeof x==="number"&&isFinite(x)&&x>=0?Math.min(x,Date.now()):0;
 function clean(o){if(!o||typeof o!=="object"||o.v!==1||typeof o.days!=="object"||!o.days)throw Error("zły plik");
  const r=blank();r.name=str(o.name,80);r.rate=str(o.rate,12);r.start=/^\d{4}-\d\d-\d\d$/.test(o.start)?o.start:"";DF.forEach(f=>r[f]=o[f]===undefined?DEF[f]||"":str(o[f],12));r.t=num(o.t);r.mail=str(o.mail,120);r.sug=(Array.isArray(o.sug)?o.sug:[]).slice(0,300).filter(x=>x&&typeof x==="object"&&num(x.i)>0).map(x=>({i:num(x.i),x:str(x.x,1000),s:num(x.s)}));
- if(o.fi&&typeof o.fi==="object")r.fi=firma.clean(o.fi);if(o.wy&&typeof o.wy==="object")r.wy=wyc.clean(o.wy);
+ if(o.fi&&typeof o.fi==="object")r.fi=firma.clean(o.fi);if(o.wy&&typeof o.wy==="object")r.wy=wyc.clean(o.wy);if(o.cs&&typeof o.cs==="object")r.cs=caseClean(o.cs);
  for(const[k,d]of Object.entries(o.days))if(/^\d{4}-\d\d-\d\d$/.test(k)&&d&&typeof d==="object")
   r.days[k]={b:(Array.isArray(d.b)?d.b:[]).slice(0,6).filter(Array.isArray).map(b=>[str(b[0],8),str(b[1],8)]),p:str(d.p,8),l:str(d.l,8),n:str(d.n,200),t:num(d.t)},d.x&&(r.days[k].x=str(d.x,8)),Array.isArray(d.k)&&(r.days[k].k=[0,1,2].map(i=>str(d.k[i],14)));
  for(const[k,d]of Object.entries(o.months||{}))if(/^\d{4}-\d\d$/.test(k)&&d&&typeof d==="object"){const x=r.months[k]={boss:str(d.boss,12),note:str(d.note,300),pm:/^\d{4}-\d\d$/.test(d.pm)?d.pm:"",t:num(d.t)};PF.forEach(f=>x[f]=str(d[f],14))}
@@ -452,16 +461,16 @@ function render(){DP=[];$("mname").textContent=PLM[M]+" "+Y;const f=document.cre
 function who(){const n=S.name.trim().split(/\s+/)[0];$("ttl").textContent="Karta pracy"+(n?" – "+n:"")}
 function tab(t){document.querySelector("main").dataset.tab=t;for(const b of $("tabs").children)b.setAttribute("aria-selected",b.dataset.g===t);if(t==="fir")firTab()}
 let SUB="fi";function firTab(){const w=SUB==="wy";document.querySelector("main").dataset.sub=SUB;for(const b of $("fU").children)b.classList.toggle("on",b.dataset.u===SUB);$("fW").hidden=$("fHd").hidden=w;$("wW").hidden=$("wHd").hidden=!w;w?wyc.show():firma.show()}
-function hero(o){const mp=monthPay(),n=netto(mp.base,key(Y,M)),pd=paidH(key(Y,M)),d=pd!=null&&o.n?o.net-pd:0;$("hH").textContent=hm(o.net)+" h";$("hB").textContent=mp.n?zl(mp.base):"–";$("hN").textContent=n!=null?zl(n):"–";const kd=money(S.dK)||0;$("hKd").hidden=n==null||!kd;$("hK").textContent="+"+zl(kd);$("hOd").hidden=n==null;$("hO").textContent="−"+zl(n==null?0:mp.base+kd-n);$("hD").hidden=d<=8;$("hX").textContent=words(d);
- const b=o.days.filter(c=>c.err.length).length;$("ndni").textContent=b;$("ndni").classList.toggle("on",b>0);$("nkon").textContent="!";$("nkon").classList.toggle("on",d>8)}
+function hero(o){const mp=monthPay(),n=netto(mp.base,key(Y,M)),pd=paidH(key(Y,M)),hc=caseOf("h",key(Y,M)),d=pd!=null&&o.n&&hc&&hc.s==="open"?hc.left:0;$("hH").textContent=hm(o.net)+" h";$("hB").textContent=mp.n?zl(mp.base):"–";$("hN").textContent=n!=null?zl(n):"–";const kd=money(S.dK)||0;$("hKd").hidden=n==null||!kd;$("hK").textContent="+"+zl(kd);$("hOd").hidden=n==null;$("hO").textContent="−"+zl(n==null?0:mp.base+kd-n);$("hD").hidden=d<=8;$("hX").textContent=words(d);
+ const b=o.days.filter(c=>c.err.length).length;$("ndni").textContent=b;$("ndni").classList.toggle("on",b>0);const nk=cases().filter(c=>c.s==="open").length;$("nkon").textContent=nk;$("nkon").classList.toggle("on",nk>0)}
 function rate(){const r=parseFloat(S.rate.replace(",","."));return r>0&&r<1000?r:0}
 const chf=m=>(m/60*rate()).toFixed(2).replace(".",",")+" CHF";
-function refresh(){const o=monthCalc(Y,M),s=$("sum");s.replaceChildren();
+function refresh(){CC=null;const o=monthCalc(Y,M),s=$("sum");s.replaceChildren();
  const add=(t,b,x,c)=>{const d=el("div",c||"");d.append(el("span","",t),el("b","",b));if(x)d.append(" ",el("small","",x));s.append(d)};
  add("Do zapłaty (co do minuty)",hm(o.net)+" h","= "+dec(o.net),"big");const mp=monthPay();if(mp.n){add("Za godziny (brutto)",zl(mp.base),"stawka z umowy","big");add("Dodatki, najwyżej",zl(mp.extra),"układ zbiorowy")}
  add("Sposobem szefowej",dec(o.boss),"zaokrąglone do kwadransa");
  add("Godziny od–do",hm(o.work),o.n+" dni pracy");if(o.hol)add("Praca w święta",hm(o.hol));if(o.sun)add("Praca w niedziele",hm(o.sun));add("Pauzy",hm(o.p));add("Stracone",hm(o.l));if(o.x)add("Dodatkowe minuty",hm(o.x));
- DP.forEach(f=>f());KP.forEach(f=>f(o));payTable(o);compare(o);payCheck(o);yearTable();check(o);holList();gavList();hero(o);if(document.querySelector("main").dataset.tab==="fir")firTab()}
+ DP.forEach(f=>f());KP.forEach(f=>f(o));payTable(o);compare(o);payCheck(o);yearTable();check(o);holList();gavList();hero(o);caseShow();if(document.querySelector("main").dataset.tab==="fir")firTab()}
 /* ---------- ile za dany dzień ----------
    Podstawa: jak na pasku wypłaty, stawka / (1 + 8,33% urlop + 1,5% święta + 8,33% trzynasta), zaokrąglona do 5 rapów.
    GAV: art. 6.4 noc 23-6 +25%, 6.5.1 niedziela/święto +50%, 7.2 ponad 42 h/tydz. +25%, 14.2 obiad 16 CHF od 6 h; zał. 1: od dodatków też 13. pensja.
@@ -501,7 +510,7 @@ function gav(y){const r={over:0,x50:0,sun:0,meal:0,base:0,cOver:0,c50:0,cSp:0,w:
 function gavList(){const r=gav(Y),row=(a,t)=>{const li=el("li");li.append(el("b","",a+" "),t);return li};
  $("gh").textContent="Dodatki według układu zbiorowego w "+Y+" roku";
  $("gl").replaceChildren(...(!rate()?[row("Brak stawki.","Wpisz ją w Ustawieniach.")]:[row("Za same godziny:",zl(r.base)+"."),
-  row("Nadgodziny ponad 42 h w tygodniu:",hm(r.over)+" h, dodatek 25% do "+zl(r.cOver)+", jeśli nie zostaną odebrane wolnym do 30.04."+(Y+1)+"."+(r.x50?" W tym ponad 50 h w tygodniu: "+hm(r.x50)+" h (do "+zl(r.c50)+"). Tu dodatek 25% wynika wprost z ustawy, chyba że pracownica zgodziła się na wolne w zamian. Limit roczny to 140 h.":"")),
+  row("Nadgodziny ponad 42 h w tygodniu:",hm(r.over)+" h, dodatek 25% do "+zl(r.cOver)+". Same godziny są zapłacone zwykłą stawką, brakuje dodatku. Układ (art. 7.2) pozwala wypłacić go dopiero po 30.04."+(Y+1)+"."+(r.x50?" W tym ponad 50 h w tygodniu: "+hm(r.x50)+" h (do "+zl(r.c50)+"). Tu dodatek 25% wynika wprost z ustawy, chyba że pracownica zgodziła się na wolne w zamian. Limit roczny to 140 h.":"")),
   row("Niedziele i święta:",hm(r.sun)+" h, dodatek 50% do "+zl(r.cSp)+". Dotyczy pracy wyjątkowej, nie stałej."),
   row("Obiad:",r.meal/16+" dni po co najmniej 6 h pracy, do "+zl(r.meal)+". Dotyczy ekip bez stałego miejsca pracy, jeśli obiadu nie opłacił pracodawca."),
   row("Podstawa dodatków:",zl(basis())+" za godzinę, czyli stawka bez 8,33% urlopu, 1,5% świąt i 8,33% trzynastej pensji. Do dodatków doliczona jest trzynasta pensja.")]));
@@ -513,9 +522,11 @@ function holList(){$("hlh").textContent="Święta w "+Y+" roku";let sum=0;
 function compare(o){const c=$("cmp"),v=$("boss").value.trim();c.replaceChildren();$("boss").classList.remove("err");if(!v)return;
  const put=(k,t)=>c.append(el("div","msg "+k,t)),b=parseHours(v);
  if(b==null){$("boss").classList.add("err");put("bad","Nie rozumiem tej liczby. Wpisz np. 207,5 albo 193:20.");return}
- const df=o.net-b,ad=Math.abs(df);
+ const df=o.net-b,ad=Math.abs(df),hc=caseOf("h",key(Y,M));
+ if(df>8&&hc&&(hc.au.length||hc.man||hc.s!=="open")){put(off(hc)?"ok":hc.s==="later"?"warn":"bad","Na karcie szefowej brakowało "+hm(df)+" h. "+told(hc));return}
  if(ad<=8)put("ok","Zgadza się."+(ad<1?"":" Różnica "+words(df)+" wynika z zaokrąglenia."));
  else if(df>0)put("bad","U szefowej brakuje "+words(df)+" ("+dec(df)+" h"+(rate()?", około "+chf(df):"")+").");
+ else if(caseOf("n",key(Y,M))&&caseOf("n",key(Y,M)).E.length)put(off(caseOf("n",key(Y,M)))?"ok":"warn","Szefowa policzyła o "+words(df)+" więcej. "+told(caseOf("n",key(Y,M))));
  else put("warn","Szefowa policzyła o "+words(df)+" więcej niż wynika z wpisów.");
  if(ad>8){const m=/^(\d+)[.,]([0-5]\d)$/.exec(v);
   if(m&&Math.abs(o.net-(+m[1]*60+ +m[2]))<ad&&Math.abs(o.net-(+m[1]*60+ +m[2]))<=15)put("warn","„"+v+"” może oznaczać "+m[1]+" godzin i "+m[2]+" minut. Wtedy wpisz "+m[1]+":"+m[2]+".");
@@ -556,13 +567,13 @@ function bossRows(){KP=[];BD=[];const box=$("krows");box.replaceChildren();
   ["Total","min.","Pauza"].forEach((lab,j)=>{const w=el("div");w.append(el("span","ml",lab),inp(v[j],i+" "+PLM[M]+", szefowa "+lab,"",x=>{const d=dayOf(k);d.k=d.k||["","",""];d.k[j]=x;touch(k);refresh()}));row.append(w)});
   row.append(st);box.append(row);
   KP.push(o=>{const c=o.days[i-1],d=S.days[k],q=BD[i-1]=bossDay(d,c,o.any);row.hidden=!c.used&&!filled(d);mine.textContent=c.used&&!c.err.length?hm(c.net)+" h":"";st.className="ks "+q.s;st.textContent=q.t})}}
-function check(o){const L=[],dm=i=>i+"."+p2(M+1),add=(s,i,t,w)=>L.push({s,i,t,w});
+function check(o){const L=[],dm=i=>i+"."+p2(M+1),hc=caseOf("h",key(Y,M)),set=off(hc),wait=hc&&hc.s==="later",add=(s,i,t,w)=>{if(w&&set&&s==="bad")return;L.push({s:w&&wait?"warn":s,i,t,w})};
  o.days.forEach((c,j)=>{const i=j+1;if(c.err.length)add("bad",i,[...new Set(c.err)].join(" ")+" Dzień nie jest wliczony do sumy.");c.warn.forEach(t=>add("warn",i,t));
   if(BD[j].s==="bad"||BD[j].s==="warn")add(BD[j].s,i,"Karta szefowej: "+BD[j].t,1)});
  const bs=BD.reduce((a,x)=>a+x.net,0),b=parseHours($("boss").value);
- if(o.any&&b!=null&&Math.abs(bs-b)>15)add(b<bs?"bad":"warn",0,"Suma szefowej ("+dec(b)+") nie zgadza się z jej własnymi dniami, które dają "+dec(bs)+". Różnica: "+words(b-bs)+".");
- else if(b!=null&&o.net-b>8&&!o.any)add("bad",0,"U szefowej brakuje "+words(o.net-b)+". Wypełnij porównanie dzień po dniu, żeby znaleźć miejsce.");
- const pd=paidH(key(Y,M));if(o.n&&pd!=null&&o.net-pd>8)add("bad",0,"Na pasku wypłaty brakuje "+words(o.net-pd)+(rate()?" (około "+chf(o.net-pd)+" brutto)":"")+".");
+ if(o.any&&b!=null&&Math.abs(bs-b)>15)add(b<bs?"bad":"warn",0,"Suma szefowej ("+dec(b)+") nie zgadza się z jej własnymi dniami, które dają "+dec(bs)+". Różnica: "+words(b-bs)+".",1);
+ else if(b!=null&&o.net-b>8&&!o.any)add("bad",0,"U szefowej brakuje "+words(hc?hc.left:o.net-b)+". Wypełnij porównanie dzień po dniu, żeby znaleźć miejsce.",1);
+ const pd=paidH(key(Y,M));if(o.n&&pd!=null&&o.net-pd>8)add("bad",0,"Na pasku wypłaty brakuje "+words(hc.left)+(rate()?" (około "+chf(hc.left)+" brutto)":"")+"."+(wait?" Odłożone na później.":""),1);
  const td=new Date();td.setHours(0,0,0,0);
  if(o.n){const e=[];o.days.forEach((c,j)=>{const dt=new Date(Y,M,j+1);if(!c.used&&!c.err.length&&dt.getDay()%6&&dt<td&&!holi(Y,M,j+1))e.push(dm(j+1))});
   if(e.length)add("warn",0,"Dni robocze bez wpisu: "+e.join(", ")+". Jeśli było wolne, wszystko w porządku.");
@@ -591,6 +602,73 @@ function taxPct(tar,g){const t=TAX[tar],i=Math.floor((Math.ceil(g)-1)/50);return
 const SOC={a1:5.3,a2:1.1,a7:.4};
 function netto(g,k){const n=money(S.dN),t=money(S.dT),q=taxPct(taxOf(k),g);if(n==null||t==null||q==null||!g)return null;
  return g*(1-(SOC.a1+SOC.a2+SOC.a7+n+t+q)/100)-(money(S.dB)||0)+(money(S.dK)||0)}
+
+/* ---------- sprawy do rozliczenia ----------
+   Sprawa powstaje sama: brakujące godziny ("h:RRRR-MM") dodatki z układu, których nie ma na pasku ("d:RRRR-MM"), albo godziny zapłacone za dużo ("n:RRRR-MM").
+   Zapisywane są tylko zdarzenia i nic nie jest kasowane, więc archiwum pokazuje całą historię. Cofnięcie to data w polu x. */
+const CK=["pay","close","later","open"],isM=s=>/^\d{4}-(0[1-9]|1[0-2])$/.test(s||""),mName=k=>PLM[+k.slice(5)-1].toLowerCase()+" "+k.slice(0,4),dmy=t=>{const d=new Date(t);return d.getDate()+"."+p2(d.getMonth()+1)+"."+d.getFullYear()};
+const WH={cash:"gotówką",bank:"osobnym przelewem",other:"inaczej"},whTxt=w=>isM(w)?"w wypłacie za "+mName(w):WH[w]||"inaczej";
+function caseClean(o){const r={},n=x=>typeof x==="number"&&isFinite(x)?Math.max(-1e6,Math.min(1e6,x)):0;
+ for(const[k,a]of Object.entries(o).slice(0,600))if(/^[hdn]:/.test(k)&&isM(k.slice(2))&&Array.isArray(a)){
+  const l=a.slice(0,200).filter(e=>e&&typeof e==="object"&&num(e.i)>0&&CK.includes(e.k)).map(e=>({i:num(e.i),k:e.k,v:Math.max(0,n(e.v)),w:isM(e.w)||WH[e.w]?e.w:"",n:str(e.n,300),r:isM(e.r)?e.r:"",m:n(e.m),o:n(e.o),p:n(e.p),x:num(e.x)}));if(l.length)r[k]=l}
+ return r}
+function caseMerge(o){let n=0;for(const k in o||{}){const a=S.cs[k]=S.cs[k]||[];for(const e of o[k]){const q=a.find(z=>z.i===e.i&&z.k===e.k);if(!q){a.push(e);n++}else if(e.x&&!q.x){q.x=e.x;n++}}a.sort((x,y)=>x.i-y.i)}return n}
+let CC=null;
+/* v: brakuje teraz (po korektach z pasków), z: suma na początku, left: zostaje; minuty albo CHF */
+function cases(){if(CC)return CC;const R=[],T=key(now.getFullYear(),now.getMonth()),ks=[...new Set([...Object.keys(S.days).map(k=>k.slice(0,7)),...Object.keys(S.months),...Object.keys(S.cs).map(k=>k.slice(2))])].sort();
+ for(const k of ks){const[y,m]=[+k.slice(0,4),+k.slice(5)-1],x=S.months[k]||{},ev=t=>S.cs[t+":"+k]||[],okR=!!rate()&&(!S.start||k>=S.start.slice(0,7));
+  const mk=(t,c)=>{const E=ev(t),L=E.filter(e=>!e.x),twice=e=>c.au.some(a=>a.j===e.w),man=L.reduce((a,e)=>a+(e.k==="pay"&&!twice(e)?e.v:0),0),lim=t==="d"?.5:8,left=c.v==null?0:c.v-man,st=L.filter(e=>e.k!=="pay").pop();
+   let s=left<=lim?"done":"open",back=0;if(s==="open"&&st){if(st.k==="close"){if(left<=st.m+lim)s="closed";else back=2}else if(st.k==="later"){if(!st.r||st.r>T)s="later";else back=1}}
+   if((c.z!=null&&c.z>lim)||E.length)R.push(Object.assign(c,{id:t+":"+k,t,k,y,m,E,man,twice,left:Math.max(0,left),s,st,back,okR}))};
+  const o=monthCalc(y,m),own=hrs(x.ph),slip=paidH(k),b=slip!=null?slip:hrs(x.boss),has=o.n&&b!=null,au=[];
+  for(const j in S.months)if(j!==k&&S.months[j].pm===k){const v=hrs(S.months[j].pc)||0;if(v)au.push({j,v,q:S.months[j].pq||""})}
+  mk("h",{v:has?o.net-b:null,z:has?o.net-(own!=null?own:b):null,o:o.net,p:has?b:0,au,src:slip!=null?"na pasku":"na karcie szefowej"});
+  mk("n",{v:has?b-o.net:null,z:has?b-o.net:null,o:o.net,p:has?b:0,au:[],src:slip!=null?"na pasku":"na karcie szefowej"});
+  if(okR){const p=monthPay(y,m),d=p.extra-p.meal,ex=money(x.px)||0,q=own!=null?r2(d-ex):null;mk("d",{v:q,z:q,o:r2(d),p:ex,au:[],pay:p})}}
+ return CC=R}
+const caseOf=(t,k)=>cases().find(c=>c.id===t+":"+k),off=c=>!!c&&(c.s==="done"||c.s==="closed");
+const amt=(c,v)=>c.t==="d"?zl(v):hm(v)+" h",cTitle=c=>PLM[c.m]+" "+c.y+": "+({h:"godziny",d:"dodatki",n:"policzone za dużo"})[c.t],worth=(c,v)=>c.t!=="d"&&c.okR?", około "+chf(v)+" brutto":c.t==="d"?" brutto":"";
+/* co już się stało z tą sprawą, jednym zdaniem na zdarzenie */
+function told(c){const R=c.au.map(a=>"Rozliczono "+hm(a.v)+" h w wypłacie za "+mName(a.j)+".");c.E.forEach(e=>{if(!e.x&&e.k==="pay"&&!c.twice(e))R.push((c.t==="n"?"Wyrównano ":"Rozliczono ")+amt(c,e.v)+" "+whTxt(e.w)+".")});
+ if(c.s==="closed")R.push("Sprawa zamknięta "+dmy(c.st.i)+(c.t==="n"?" bez zwrotu (":" bez dopłaty reszty (")+amt(c,c.left)+").");else if(c.s==="later")R.push("Zostaje "+amt(c,c.left)+worth(c,c.left)+". Odłożone na później"+(c.st.r?", przypomni się w: "+mName(c.st.r):"")+".");
+ else if(c.s==="done")R.push(c.t==="n"?"Wyrównane w całości.":"Rozliczone w całości.");else R.push("Zostaje "+amt(c,c.left)+worth(c,c.left)+".");return R.join(" ")}
+let FC=null;
+function caseAdd(c,k,f){const a=S.cs[c.id]=S.cs[c.id]||[];a.push(Object.assign({i:Date.now(),k,v:0,w:"",n:"",r:"",m:c.left,o:c.o,p:c.p,x:0},f));save();FC=null;refresh()}
+function caseForm(c,k){const w=el("div"),f=(l,e)=>{const q=el("label","",l);e.id="cf_"+l.replace(/\W/g,"");q.htmlFor=e.id;w.append(q,e);return e},sel=a=>{const s=el("select");a.forEach(([v,t])=>{const o=el("option","",t);o.value=v;s.append(o)});return s},er=el("p","msg bad");er.hidden=true;let A,B;
+ if(k==="pay"){const L=[["","wybierz"]];let y=now.getFullYear(),m=now.getMonth();for(let i=0;i<36&&key(y,m)>=c.k;i++){L.push([key(y,m),"W wypłacie za: "+mName(key(y,m))]);if(--m<0){m=11;y--}}L.push(["cash","Gotówką"],["bank","Osobnym przelewem"],["other","Inaczej (opisz w notatce)"]);if(c.t==="n"){L.forEach(x=>{if(isM(x[0]))x[1]="Potrącone z wypłaty za: "+mName(x[0])});L[L.length-3][1]="Oddane gotówką";L[L.length-2][1]="Oddane przelewem"}A=f(c.t==="n"?"Jak to wyrównano?":"Gdzie to rozliczono?",sel(L));
+  B=f(c.t!=="d"?"Ile godzin (np. 1:25)":"Ile CHF brutto",el("input"));B.value=c.t!=="d"?hm(c.left):c.left.toFixed(2).replace(".",",");B.autocomplete="off"}
+ if(k==="later"){const L=[["","Bez daty"]];for(let i=1;i<13;i++){const d=new Date(now.getFullYear(),now.getMonth()+i,1);L.push([key(d.getFullYear(),d.getMonth()),mName(key(d.getFullYear(),d.getMonth()))])}A=f("Kiedy przypomnieć?",sel(L))}
+ if(k==="close")w.append(el("p","",(c.t==="n"?"Np. gdy szefowa wie o nadpłacie i nie chce zwrotu. ":"Zostanie "+amt(c,c.left)+" bez dopłaty. ")+"Sprawa trafi do archiwum i możesz ją cofnąć."));
+ const N=f("Notatka (nie musisz wpisywać)",el("input"));N.maxLength=300;N.autocomplete="off";
+ const g=el("div","btns"),ok=el("button","main",k==="pay"?(c.t==="n"?"Zapisz wyrównanie":"Zapisz rozliczenie"):k==="later"?"Odłóż":"Zamknij sprawę"),no=el("button","","Anuluj");ok.type=no.type="button";no.onclick=()=>{FC=null;caseShow()};
+ ok.onclick=()=>{const bad=t=>{er.textContent=t;er.hidden=false};if(k!=="pay")return caseAdd(c,k,{r:k==="later"?A.value:"",n:N.value.trim()});
+  if(!A.value)return bad(c.t==="n"?"Wybierz, jak to wyrównano.":"Wybierz, gdzie to rozliczono.");const v=c.t!=="d"?parseHours(B.value):money(B.value);if(!v||v<=0)return bad(c.t!=="d"?"Wpisz godziny, np. 1:25 albo 1,5.":"Wpisz kwotę, np. 36,48.");
+  if(v>c.left+(c.t!=="d"?1:.01))return bad("Zostało tylko "+amt(c,c.left)+".");caseAdd(c,k,{v:Math.min(v,c.left),w:A.value,n:N.value.trim()})};
+ g.append(ok,no);w.append(er,g);return w}
+function caseCard(c){const d=el("div","cs"),first=c.t==="n"?"Przepracowane "+hm(c.o)+" h, "+c.src+" "+hm(c.p)+" h. To o "+hm(c.z)+" h za dużo.":c.t==="h"?"Przepracowane "+hm(c.o)+" h, "+c.src+" "+hm(c.o-c.z)+" h. Brakowało "+hm(c.z)+" h.":"Według układu do "+zl(c.o)+", na pasku "+(c.p?zl(c.p):"nie ma")+".";
+ d.append(el("b","",cTitle(c)),el("p","",first+" "+told(c)));if(c.t==="d"){const p=c.pay,L=[];if(p.cOver)L.push("nadgodziny "+zl(p.cOver));if(p.cSp)L.push("niedziele i święta "+zl(p.cSp));if(p.cNight)L.push("noc "+zl(p.cNight));d.append(el("p","","W tym: "+L.join(", ")+"."))}
+ if(c.back)d.append(el("p","msg warn",c.back===1?"Wróciło, bo minął termin odłożenia.":"Po zamknięciu brak się zwiększył, sprawdź jeszcze raz."));
+ if(FC&&FC.id===c.id){d.append(caseForm(c,FC.k));return d}
+ const g=el("div","btns"),b=(t,k,m)=>{const q=el("button",m||"",t);q.type="button";q.setAttribute("aria-label",t+", "+cTitle(c));q.onclick=()=>{if(k==="open")return caseAdd(c,"open",{});FC={id:c.id,k};caseShow()};g.append(q)};
+ b(c.t==="n"?"Wyrównane":"Rozliczone","pay","main");if(c.s==="later")b("Przywróć","open");else b("Odłóż na później","later");b(c.t==="n"?"Zamknij bez zwrotu":"Zamknij bez dopłaty","close");d.append(g);return d}
+const total=L=>{const h=L.filter(c=>c.t==="h"),s=h.reduce((a,c)=>a+c.left,0),z=h.reduce((a,c)=>a+(c.okR?c.left:0),0),n=L.filter(c=>c.t==="n"),ns=n.reduce((a,c)=>a+c.left,0),nz=n.reduce((a,c)=>a+(c.okR?c.left:0),0),d=L.filter(c=>c.t==="d").reduce((a,c)=>a+c.left,0),R=[];if(s)R.push(hm(s)+" h"+(z?" (około "+chf(z)+" brutto)":""));if(d)R.push("dodatki do "+zl(d)+" brutto");return{s,ns,d,c:z-nz,z,nz,t:R.join(" i "),n:ns?hm(ns)+" h"+(nz?" (około "+chf(nz)+" brutto)":""):""}};
+/* archiwum: wpisy Ani i korekty odczytane z pasków, od najnowszych */
+function archive(){const R=[];for(const c of cases()){c.au.forEach(a=>R.push({i:new Date(+a.j.slice(0,4),+a.j.slice(5),0).getTime(),h:cTitle(c),t:"Rozliczono "+hm(a.v)+" h w wypłacie za "+mName(a.j)+". Odczytane z paska, pozycja „Korrektur”"+(a.q?", "+a.q+" CHF według stawki podstawowej":"")+". Brakowało "+hm(c.z)+" h."}));
+  for(const e of c.E){const A={pay:(c.t==="n"?"Wyrównano ":"Rozliczono ")+amt(c,e.v)+" "+whTxt(e.w)+".",close:(c.t==="n"?"Zamknięto bez zwrotu":"Zamknięto bez dopłaty")+". Zostało "+amt(c,e.m)+".",later:"Odłożono na później"+(e.r?" do: "+mName(e.r):"")+". Zostawało "+amt(c,e.m)+".",open:"Przywrócono do spraw otwartych."}[e.k];
+   R.push({i:e.i,e,h:cTitle(c),d:dmy(e.i),t:A+(e.k==="pay"?(c.t==="n"?" Przed wpisem było za dużo ":" Przed wpisem brakowało ")+amt(c,e.m)+(c.t!=="d"?" (przepracowane "+hm(e.o)+" h, zapłacone "+hm(e.p)+" h).":" (według układu do "+zl(e.o)+", na pasku "+zl(e.p)+")."):"")+(e.n?" Notatka: "+e.n:"")})}}
+ return R.sort((a,b)=>b.i-a.i)}
+/* bilans: braki minus to, co policzono za dużo; dodatki z układu osobno, bo to kwoty do wyjaśnienia */
+function balance(box,to,tz){const L=[],row=(a,b,s,c)=>{const d=el("div",c||""),x=el("b","",b);if(s)x.append(el("small","",s));d.append(el("span","",a),x);L.push(d)},ch=m=>m&&rate()?"około "+chf(Math.abs(m))+" brutto":"",q=to.s-to.ns;
+ if(to.s)row("Brakuje godzin",hm(to.s)+" h",to.ns?ch(to.z):"");if(to.ns)row("Policzone za dużo",(to.s?"− ":"")+hm(to.ns)+" h",to.s?ch(to.nz):"");
+ if(to.s||to.ns)row(q>0?"Zostaje dla Ciebie":q<0?"Do oddania szefowej":"Bilans godzin",q?hm(Math.abs(q))+" h":"na zero",q?ch(to.c):"","t");
+ if(to.d)row("Dodatki według układu","do "+zl(to.d),"brutto, do wyjaśnienia");const o=[tz.t,tz.n&&"za dużo "+tz.n].filter(Boolean).join(", ");if(o)row("Odłożone na później",o);
+ if(!L.length)L.push(el("p","","Nie ma nierozliczonych spraw."));box.replaceChildren(...L)}
+function caseShow(){const L=cases(),O=L.filter(c=>c.s==="open").reverse(),Z=L.filter(c=>c.s==="later").reverse(),A=archive(),to=total(O),tz=total(Z);
+ balance($("cSum"),to,tz);$("cO").replaceChildren(...O.map(caseCard));
+ $("cLd").hidden=!Z.length;$("cLh").textContent="Odłożone na później ("+Z.length+"): "+[tz.t,tz.n&&"za dużo "+tz.n].filter(Boolean).join(", ");$("cL").replaceChildren(...Z.map(caseCard));
+ $("cAd").hidden=!A.length;$("cAh").textContent="Archiwum rozliczeń ("+A.length+")";
+ $("cA").replaceChildren(...A.map(a=>{const d=el("div","cs"+(a.e&&a.e.x?" x":""));d.append(el("b","",a.h),el("p","",(a.d?a.d+": ":"")+a.t));if(a.e&&a.e.x)d.append(el("p","k","Cofnięte "+dmy(a.e.x)+"."));else if(a.e&&a.e.k!=="open"){const g=el("div","btns"),b=el("button","","Cofnij");b.type="button";b.setAttribute("aria-label","Cofnij: "+a.h);b.onclick=()=>{if(!confirm("Cofnąć ten wpis? Zostanie w archiwum jako cofnięty."))return;a.e.x=Date.now();save();refresh()};g.append(b);d.append(g)}return d}));
+ $("due").hidden=!L.some(c=>c.s==="open"||c.s==="later");balance($("dueT"),to,tz)}
 
 /* ---------- pasek wypłaty: pozycje ---------- */
 const LN=[["pr","Stawka podstawowa za godzinę","Stundenlohn"],["pw","Za godziny","Stundenlohn, Total"],["pq","Korekta za inny miesiąc","Korrektur"],["pv","Inne godziny, np. przygotowanie aut","Vorbereitungsstunden"],["px","Dodatki: nadgodziny, święta, noc","Zuschläge"],
@@ -645,6 +723,12 @@ function readSlip(txt,y,m){const x={},un=[],put=(f,s)=>{const n=money(s);if(n!=n
   put(f,last)}
  if(!x.pn&&x.nn)x.pn=x.nn;delete x.nn;return{x,un,tar,mon,n:Object.keys(x).length}}
 
+/* nazwy i kwoty w osobnych kolumnach: łączy je po kolei tylko wtedy, gdy jest ich dokładnie tyle samo */
+function byColumn(txt){const L=txt.slice(0,2e5).split(/\r?\n/).map(s=>s.replace(/[\u00a0\u202f\t]/g," ").trim()).filter(Boolean),N=[],A=[],H=[];
+ const nm=/^(stundenlohn|grundlohn|ferien|feiertag|zuschl|überst|sonntag|vorbereitung|13|kinderz|ausbildungsz|familienz|bonus|prämie|gratif|brutto|AHV\s*[,/]|ALV|NBU|UVG|KTG|krankentag|QST|quellenst|BVG|pensionsk|vollzug|netto|spesen|auszahlung)/i;
+ for(const l of L){if(/AHV\s*-?\s*(Nr|Nummer)|\b756[.\s]?\d{4}/i.test(l))continue;if(/^(CHF\s*)?[-–−]?\s*\d{1,3}(['’‘´ ]?\d{3})*[.,]\d\d$/.test(l))A.push(l.replace(/^CHF\s*/,"").replace(/[-–−\s]/g,""));else if(nm.test(l)&&!/\d[.,]\d\d$/.test(l))N.push(l);else H.push(l)}
+ return N.length>4&&N.length===A.length?[...H.filter(l=>!nm.test(l)),...N.map((l,i)=>l+" CHF "+A[i])].join("\n"):null}
+
 /* ---------- odczyt PDF bez internetu i bez bibliotek ---------- */
 async function inflate(b){if(typeof DecompressionStream==="undefined")throw Error("ta przeglądarka jest za stara, zaktualizuj telefon lub przeglądarkę albo wpisz kwoty ręcznie");const ds=new DecompressionStream("deflate"),w=ds.writable.getWriter(),r=ds.readable.getReader(),o=[];let n=0;w.write(b).catch(()=>{});w.close().catch(()=>{});
  try{for(;;){const{done,value}=await r.read();if(done)break;n+=value.length;if(n>2e7){r.cancel().catch(()=>{});throw Error("za duży")}o.push(value)}}catch(e){if(n>2e7)throw e}
@@ -695,17 +779,26 @@ async function pdfText(buf){const B=new Uint8Array(buf),s=lat(B),O={};if(!s.slic
   for(const w of rows){w.p.sort((a,b)=>a.x-b.x);let t="",e=null;for(const z of w.p){if(e!=null&&z.x-e>z.k*.9)t+=" ";t+=z.t;e=z.e}out.push(t)}}
  return out.join("\n")}
 
+/* zdjęcie tylko do pokazania na ekranie: tekst zaznacza i kopiuje sam iPhone */
+let phU="";function photo(f){if(phU)URL.revokeObjectURL(phU);phU=f?URL.createObjectURL(f):"";const g=$("sG");$("sZ").hidden=!f;if(!f){g.removeAttribute("src");return}
+ g.onerror=()=>{if(!phU)return;photo(null);slipDone([{ok:false,t:"Nie da się pokazać tego zdjęcia. Zrób zrzut ekranu tego zdjęcia i dodaj zrzut."}])};g.src=phU;$("sP").hidden=false;$("sZ").scrollIntoView({block:"start"})}
 /* zapisuje odczytany pasek do właściwego miesiąca */
-function takeSlip(txt,nm){const r=readSlip(txt,Y,M);if(!r.x.pg&&!r.x.pn&&!r.x.pw)return{ok:false,t:nm+"nie znalazłem tu pozycji paska. Wpisz kwoty ręcznie albo wklej tekst."};
+function takeSlip(txt,nm){let r=readSlip(txt,Y,M),col=false;if(r.n<5){const j=byColumn(txt),q=j&&readSlip(j,Y,M);if(q&&q.n>r.n){r=q;col=true}}
+ /* brak liczby godzin: kwota przez stawkę, ale tylko gdy wychodzi pełna ćwiartka */
+ const gh=(a,b)=>{const u=money(r.x.pr)||basis(),v=money(r.x[a]),z=u&&v!=null?v/u:0,t=Math.round(z*4)/4;if(!r.x[b]&&t>0&&Math.abs(t*u-v)<.03){r.x[b]=String(t).replace(".",",");return true}return false},guess=[gh("pw","ph"),gh("pq","pc")].some(Boolean);if(!r.x.pg&&!r.x.pn&&!r.x.pw)return{ok:false,t:nm+"nie znalazłem tu pozycji paska. Wpisz kwoty ręcznie albo wklej tekst."};
  const y=r.mon?r.mon[0]:Y,m=r.mon?r.mon[1]:M,k=key(y,m),o=S.months[k]||{boss:"",note:""};PF.forEach(f=>o[f]="");o.pm="";Object.assign(o,r.x);o.t=Date.now();S.months[k]=o;save();
  const w=[];if(r.un.length)w.push("Nie rozpoznałem: "+r.un.slice(0,5).join("; ")+".");if(r.tar&&taxOf(k)&&r.tar!==taxOf(k))w.push("Na pasku jest taryfa "+r.tar+", a w Ustawieniach dla tego miesiąca "+taxOf(k)+".");
+ if(col)w.push("Tekst był skopiowany kolumnami, więc sam połączyłem nazwy z kwotami. Porównaj każdą pozycję ze zdjęciem.");if(guess)w.push("Liczbę godzin wyliczyłem z kwoty i stawki.");
  if(!r.mon)w.push("Na pasku nie ma nazwy miesiąca, więc zapisałem go w tym, który jest otwarty.");if(!r.x.ph)w.push("Nie odczytałem liczby godzin, wpisz ją ręcznie.");
- return{ok:true,y,m,t:nm+"odczytano pasek za "+PLM[m].toLowerCase()+" "+y+". Sprawdź, czy kwoty są takie same jak na papierze. "+w.join(" ")}}
+ return{ok:true,y,m,k,pc:hrs(o.pc)||0,t:nm+"odczytano pasek za "+PLM[m].toLowerCase()+" "+y+". Sprawdź, czy kwoty są takie same jak na papierze. "+w.join(" ")}}
 async function slipFiles(F){const R=[];for(const f of[...F].slice(0,24)){const nm=f.name+": ";try{
-  if(/^image\//.test(f.type)||/\.(jpe?g|png|heic)$/i.test(f.name))R.push({ok:false,t:nm+"ze zdjęcia program nie odczyta liczb. Na iPhonie otwórz zdjęcie, przytrzymaj tekst, wybierz „Kopiuj” i wklej go tutaj."});
+  if(/^image\//.test(f.type)||/\.(jpe?g|png|heic)$/i.test(f.name)){if(f.size>4e7)R.push({ok:false,t:nm+"zdjęcie jest za duże."});else photo(f)}
   else if(f.size>1e7)R.push({ok:false,t:nm+"plik jest za duży."});else R.push(takeSlip(await pdfText(await f.arrayBuffer()),nm))}catch(e){R.push({ok:false,t:nm+"nie da się odczytać ("+(e.message||"błąd")+")."})}}
  slipDone(R)}
-function slipDone(R){const g=R.filter(r=>r.ok).pop();if(g){Y=g.y;M=g.m;render()}$("sI").replaceChildren(...R.map(r=>el("div","msg "+(r.ok?"ok":"bad"),r.t)))}
+function slipDone(R){const g=R.filter(r=>r.ok).pop();if(g){Y=g.y;M=g.m;render()}$("sI").replaceChildren(...R.map(r=>el("div","msg "+(r.ok?"ok":"bad"),r.t)),...R.filter(r=>r.pc).map(askCor))}
+function askCor(r){const x=S.months[r.k],d=el("div","cs"),s=el("select"),b=el("button","main","Potwierdź"),l=el("label","","Za który miesiąc?"),g=el("div","btns"),op=(v,t)=>{const o=el("option","",t);o.value=v;s.append(o)};op("","wybierz");for(let i=1;i<13;i++){const q=new Date(r.y,r.m-i,1),k=key(q.getFullYear(),q.getMonth());op(k,mName(k))}
+ s.value=x.pm||"";s.id="ac_"+r.k;l.htmlFor=s.id;b.type="button";g.append(b);d.append(el("b","","Na pasku za "+mName(r.k)+" jest korekta: "+hm(r.pc)+" h"),el("p","",x.pm?"Program odczytał miesiąc z paska. Sprawdź, czy się zgadza.":"Pasek nie mówi, za który miesiąc. Wybierz go."),l,s,g);
+ b.onclick=()=>{if(!s.value){s.focus();return}x.pm=s.value;x.t=Date.now();save();payFill(S.months[key(Y,M)]||{});refresh();const c=caseOf("h",x.pm);d.replaceChildren(el("p","msg ok","Zapisane. "+PLM[+x.pm.slice(5)-1]+" "+x.pm.slice(0,4)+": "+(c?told(c):"brak wpisanych godzin.")))};return d}
 function payFill(m){const a=[["","wybierz"]];for(let i=1;i<13;i++){const d=new Date(Y,M-i,1);a.push([key(d.getFullYear(),d.getMonth()),PLM[d.getMonth()]+" "+d.getFullYear()])}
  if(m.pm&&!a.some(x=>x[0]===m.pm))a.push([m.pm,m.pm]);$("yM").replaceChildren(...a.map(([v,t])=>{const o=el("option","",t);o.value=v;return o}));$("yM").value=m.pm||"";
  $("yH").value=m.ph||"";$("yC").value=m.pc||"";SL.forEach(([f,i])=>i.value=m[f]||"")}
@@ -722,31 +815,37 @@ function payCheck(o){const x=S.months[key(Y,M)]||{},R=$("yR"),put=(c,t)=>R.appen
  const mp=monthPay(),g=mp.base,est=netto(g,key(Y,M)),pd=paidH(key(Y,M)),own=hrs(x.ph),cor=hrs(x.pc)||0,pn=money(x.pn),ex=money(x.px)||0;
  if(est!=null)put("ok","Za przepracowane godziny powinno przyjść na rękę około "+zl(est)+" (brutto za godziny "+zl(g)+(money(S.dK)?", do tego zasiłek na dzieci "+zl(money(S.dK)):"")+", minus składki i podatek)."+(Y!==2026?" Podatek i składki są według zasad z 2026 roku, w "+Y+" mogą być inne.":""));
  if(cor&&!x.pm)put("warn","Wybierz, którego miesiąca dotyczy korekta. Bez tego nie zostanie doliczona.");
+ const hc=caseOf("h",key(Y,M)),dc=caseOf("d",key(Y,M));
  if(pd!=null){const d=o.net-pd,k=pd-own;
   if(!o.n)put("warn","Pasek jest, ale nie ma wpisanych godzin z tego miesiąca, więc nie ma z czym porównać.");
   else if(Math.abs(d)<=8)put("ok","Godziny na pasku się zgadzają"+(k?" (z późniejszą korektą "+hm(k)+" h)":"")+".");
+  else if(d>0&&hc&&(hc.man||hc.s!=="open"))put(off(hc)?"ok":hc.s==="later"?"warn":"bad","Brakowało "+hm(hc.z)+" h. "+told(hc));
   else if(d>0)put("bad","Zapłacono "+hm(pd)+" h"+(k?" (w tym późniejsza korekta "+hm(k)+" h)":"")+", przepracowano "+hm(o.net)+" h. Brakuje "+words(d)+(rate()?", około "+chf(d)+" brutto":"")+".");
-  else put("warn","Zapłacono o "+words(d)+" więcej niż wynika z wpisów.")}
- if(pd!=null&&o.any&&o.net-pd>8){const bs=BD.reduce((a,z)=>a+z.net,0);put("warn",Math.abs(bs-pd)<=15?"Pasek zgadza się z kartą policzoną dosłownie ("+hm(bs)+" h). Brakujące godziny wynikają więc z błędów na karcie.":"Karta policzona dosłownie daje "+hm(bs)+" h, a na pasku jest "+hm(pd)+" h. Szefowa coś zmieniła, poproś ją o wyliczenie dzień po dniu.")}
+  else{const nc=caseOf("n",key(Y,M));put(off(nc)?"ok":"warn","Zapłacono o "+words(d)+" za dużo"+(rate()?", około "+chf(-d)+" brutto":"")+". "+(nc&&nc.E.length?told(nc):"Najpierw sprawdź, czy na karcie nie brakuje dnia. Jeśli wszystko jest wpisane, powiedz o tym szefowej."))}}
+ if(pd!=null&&o.any&&o.net-pd>8&&!off(hc)){const bs=BD.reduce((a,z)=>a+z.net,0);put("warn",Math.abs(bs-pd)<=15?"Pasek zgadza się z kartą policzoną dosłownie ("+hm(bs)+" h). Brakujące godziny wynikają więc z błędów na karcie.":"Karta policzona dosłownie daje "+hm(bs)+" h, a na pasku jest "+hm(pd)+" h. Szefowa coś zmieniła, poproś ją o wyliczenie dzień po dniu.")}
  if(pn!=null&&own!=null){const n=netto((own+cor)/60*rate()+ex+(money(x.pb)||0)+(money(x.pv)||0),key(Y,M));if(n!=null){const d=n-pn;
   if(Math.abs(d)<=Math.max(20,n*.01))put("ok","Kwota na rękę zgadza się z godzinami na pasku (szacunek "+zl(n)+").");
   else put("warn","Z godzin na pasku wychodzi na rękę około "+zl(n)+", a wypłacono "+zl(pn)+". Różnica: "+zl(Math.abs(d))+". Porównaj potrącenia, bo podatek i zasiłek mogły być inne.")}}
- if(own!=null&&mp.extra-mp.meal>.5)put(ex?"ok":"warn","Dodatki za nadgodziny, święta i noc według układu: do "+zl(mp.extra-mp.meal)+", na pasku: "+(ex?zl(ex):"nie wpisano")+". Zwykłe nadgodziny szefowa może jeszcze oddać wolnym do 30 kwietnia następnego roku.")}
+ if(own!=null&&mp.extra-mp.meal>.5)if(dc&&(dc.man||dc.s!=="open")&&!ex)put(off(dc)?"ok":"warn","Dodatki według układu: do "+zl(dc.o)+". "+told(dc));else put(ex?"ok":"warn","Dodatki za nadgodziny, święta i noc według układu: do "+zl(mp.extra-mp.meal)+", na pasku: "+(ex?zl(ex):"nie wpisano")+". Zapytaj szefową, kiedy wypłaci dodatek 25% za nadgodziny.")}
 function yearTable(){const t=el("table"),th=el("thead"),tb=el("tbody"),tf=el("tfoot"),tr=(tag,a)=>{const r=el("tr");a.forEach(x=>r.append(el(tag,"",x)));return r},m=v=>v.toFixed(2).replace(".",",");
- th.append(tr("th",["Miesiąc","Praca","Na pasku","Brakuje","Brakuje CHF","Brutto za godziny","Na rękę z zasiłkiem","Wypłacono"]));let W=0,D=0,C=0,G=0;
+ th.append(tr("th",["Miesiąc","Praca","Na pasku","Brakuje","Brakuje CHF","Brutto za godziny","Na rękę z zasiłkiem","Wypłacono"]));let W=0,D=0,C=0,G=0,V=0;
  for(let i=0;i<12;i++){const k=key(Y,i),o=monthCalc(Y,i),x=S.months[k]||{},slip=paidH(k),b=slip!=null?slip:hrs(x.boss);if(!o.n&&b==null)continue;
-  const okR=rate()&&(!S.start||k>=S.start.slice(0,7)),g=okR?monthPay(Y,i).base:0,n=netto(g,k),d=o.n&&b!=null?o.net-b:null,sm=d!=null&&Math.abs(d)<=8;
-  W+=o.net;G+=g;if(d!=null&&!sm){D+=d;if(okR)C+=d/60*rate()}
-  tb.append(tr("td",[PLM[i],o.n?hm(o.net):"brak karty",b==null?"–":hm(b)+(slip==null?" (karta)":""),d==null?"–":sm?"zgadza się":hm(d),d==null||sm||!okR?"–":m(d/60*rate()).replace("-","−"),g?m(g):"–",n==null?"–":m(n),money(x.pn)==null?"–":m(money(x.pn))]))}
- tf.append(tr("td",["Razem",hm(W),"",hm(D),m(C).replace("-","−"),m(G),"",""]));t.append(th,tb,tf);$("rt").replaceChildren(tb.children.length?t:el("p","","Brak wpisów w tym roku."));
- $("rh").textContent="Przegląd roku "+Y+(tb.children.length?": przepracowane "+hm(W)+" h"+(D>0?", brakuje "+hm(D)+" h":""):"")}
+  const okR=rate()&&(!S.start||k>=S.start.slice(0,7)),g=okR?monthPay(Y,i).base:0,n=netto(g,k),hc=caseOf("h",k),d=o.n&&b!=null?o.net-b-(hc?hc.man:0)-(hc&&hc.s==="closed"?hc.left:0):null,sm=d!=null&&Math.abs(d)<=8;
+  W+=o.net;G+=g;if(d!=null&&!sm){if(d<0)V-=d;else{D+=d;if(okR)C+=d/60*rate()}}
+  tb.append(tr("td",[PLM[i],o.n?hm(o.net):"brak karty",b==null?"–":hm(b)+(slip==null?" (karta)":""),d==null?"–":sm?(hc&&hc.s==="closed"?"zamknięte":hc&&(hc.au.length||hc.man)?"rozliczone":"zgadza się"):d<0?hm(-d)+" za dużo"+(off(caseOf("n",k))?" (załatwione)":""):hm(d)+(hc&&hc.s==="later"?" (odłożone)":""),d==null||sm||!okR?"–":m(d/60*rate()).replace("-","−"),g?m(g):"–",n==null?"–":m(n),money(x.pn)==null?"–":m(money(x.pn))]))}
+ tf.append(tr("td",["Razem",hm(W),"",hm(D)+(V?", za dużo "+hm(V):""),m(C).replace("-","−"),m(G),"",""]));t.append(th,tb,tf);$("rt").replaceChildren(tb.children.length?t:el("p","","Brak wpisów w tym roku."));
+ $("rh").textContent="Przegląd roku "+Y+(tb.children.length?": przepracowane "+hm(W)+" h"+(D>0?", brakuje "+hm(D)+" h":"")+(V>0?", za dużo "+hm(V)+" h":""):"")}
 /* ---------- wiadomość do szefowej ---------- */
-function letter(){const o=monthCalc(Y,M),x=S.months[key(Y,M)]||{},slip=paidH(key(Y,M)),b=slip!=null?slip:hrs(x.boss),D=[],P=[],more=[];let miss=0;
+function letter(){const o=monthCalc(Y,M),x=S.months[key(Y,M)]||{},hc=caseOf("h",key(Y,M)),slip=paidH(key(Y,M)),b0=slip!=null?slip:hrs(x.boss),b=b0==null?null:b0+(hc?hc.man:0),D=[],P=[],more=[];let miss=0;
  BD.forEach((r,j)=>{const c=o.days[j],dt=p2(j+1)+"."+p2(M+1)+"."+Y;if(r.s==="bad"){miss+=c.net-r.net;const t=c.blocks.map(z=>hm(z[0])+"–"+hm(z[1])).join(" / "),v=r.net>0;
    if(r.dbl!=null){D.push("- "+dt+": "+t+", Pause "+hm(c.p)+". Im Total ("+hm(r.dbl)+" Std.) ist die Pause bereits abgezogen. Bitte nicht nochmals abziehen.");P.push("- "+dt+": pauza "+hm(c.p)+" jest już odjęta w Total ("+hm(r.dbl)+" h), proszę nie odejmować jej drugi raz");return}
    D.push("- "+dt+": "+t+", Arbeitszeit "+hm(c.net)+" Std., "+(v?"auf der Stundenkarte "+hm(r.net)+" Std., es fehlen "+hm(c.net-r.net)+" Std.":"auf der Karte fehlt das Total. Ist dieser Tag in der Abrechnung enthalten?"));
    P.push("- "+dt+": praca "+hm(c.net)+" h, "+(v?"na karcie "+hm(r.net)+" h, brakuje "+hm(c.net-r.net)+" h":"na karcie brak sumy, czy ten dzień jest policzony?"))}
   else if(r.s==="warn"&&r.net>c.net&&c.used)more.push(j+1+"."+p2(M+1))});
+ const nc=caseOf("n",key(Y,M));if(nc&&!off(nc)&&nc.left>8){const v=hm(nc.left),c=rate()?" (ca. CHF "+(nc.left/60*rate()).toFixed(2)+" brutto)":"";return{more:[],
+  de:["Guten Tag","","Ich habe meine Stunden für "+DEM[M]+" "+Y+" kontrolliert. Nach meinen Aufzeichnungen wurde mir zu viel berechnet:","","Total gemäss meinen Aufzeichnungen: "+hm(o.net)+" Std.","Total "+(slip!=null?"gemäss Lohnabrechnung":"gemäss Stundenkarte")+": "+hm(nc.p)+" Std.","Zu viel: "+v+" Std."+c,"","Können Sie das bitte prüfen? Wenn es stimmt, können wir es mit der nächsten Lohnabrechnung ausgleichen.","","Vielen Dank und freundliche Grüsse",S.name.trim()].join("\n"),
+  pl:"Po polsku:\n\nDzień dobry. Sprawdziłam swoje godziny za: "+PLM[M].toLowerCase()+" "+Y+". Według moich zapisków policzono mi za dużo.\nMoja suma: "+hm(o.net)+" h, "+nc.src+": "+hm(nc.p)+" h, za dużo: "+v+" h.\nCzy może to Pani sprawdzić? Jeśli to się zgadza, możemy to wyrównać przy następnej wypłacie. Dziękuję i pozdrawiam."}}
+ if(off(hc))return{none:"Godziny z tego miesiąca są już rozliczone. "+told(hc),more};
  const df=b==null?0:o.net-b,sum=df>8;if(!o.n||(!D.length&&!sum))return{none:o.n?"W tym miesiącu nie widać brakujących godzin.":"W tym miesiącu nie ma wpisanych godzin.",more};
  const src=slip!=null?["gemäss Lohnabrechnung","na pasku"]:["gemäss Stundenkarte","na karcie szefowej"];
  const de=["Guten Tag","","Ich habe meine Stunden für "+DEM[M]+" "+Y+" kontrolliert und bitte Sie, Folgendes zu prüfen:",""],pl=["Po polsku:","","Dzień dobry. Sprawdziłam swoje godziny za: "+PLM[M].toLowerCase()+" "+Y+". Proszę o sprawdzenie:"];
@@ -940,8 +1039,11 @@ for(const[id,f]of[["yH","ph"],["yC","pc"]])$(id).oninput=e=>mset(f,e.target.valu
 DF.forEach(f=>$(f).oninput=e=>{if(f==="qd"){const v=e.target.value.trim(),ok=!v||/^20\d\d-(0[1-9]|1[0-2])$/.test(v);e.target.classList.toggle("err",!ok);if(!ok)return;e.target.value=v}S[f]=e.target.value;S.t=Date.now();save();refresh()});
 $("sF").onclick=()=>$("sf").click();$("sf").onchange=async e=>{const F=[...e.target.files];e.target.value="";if(F.length)await slipFiles(F)};
 $("sT").onclick=()=>{$("sP").hidden=!$("sP").hidden;if(!$("sP").hidden)$("sA").focus()};
-$("sR").onclick=()=>{const r=takeSlip($("sA").value,"Wklejony tekst: ");slipDone([r]);if(r.ok){$("sA").value="";$("sP").hidden=true}};
+const pasted=()=>{const r=takeSlip($("sA").value,"Wklejony tekst: ");slipDone([r]);if(r.ok){$("sA").value="";$("sP").hidden=true;photo(null)}$("sI").scrollIntoView({block:"center"})};$("sR").onclick=pasted;
+$("sV").onclick=async()=>{let t="";try{t=await navigator.clipboard.readText()}catch(e){}if(t.trim()){$("sA").value=t;pasted();return}$("sA").focus();$("sI").replaceChildren(el("div","msg warn","Nie mogę sam pobrać skopiowanego tekstu. Przytrzymaj palec w polu poniżej, wybierz „Wklej”, a potem stuknij „Odczytaj”."))};
 $("sX").onclick=()=>{const x=S.months[key(Y,M)];if(!x||!confirm("Usunąć wpisany pasek za "+PLM[M].toLowerCase()+" "+Y+"?"))return;PF.forEach(f=>x[f]="");x.pm="";x.t=Date.now();save();render()};
+$("dueB").onclick=()=>{tab("kon");$("cBox").scrollIntoView({block:"start"})};
+$("cAc").onclick=async()=>{const t="Archiwum rozliczeń, "+dmy(Date.now())+"\n\n"+archive().map(a=>"- "+a.h+". "+(a.d?a.d+": ":"")+a.t+(a.e&&a.e.x?" COFNIĘTE "+dmy(a.e.x)+".":"")).join("\n");let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){ok=false}$("cAc").textContent=ok?"Skopiowane":"Nie udało się skopiować";setTimeout(()=>$("cAc").textContent="Kopiuj archiwum",2500)};
 $("lnew").onclick=()=>{const r=letter(),w=[];if(r.none)w.push(r.none);if(r.more.length)w.push("Szefowa policzyła za dużo w dniach: "+r.more.join(", ")+". Wiadomość o tym nie wspomina, warto to wiedzieć przed rozmową.");
  $("lbox").hidden=false;$("lwarn").textContent=w.join(" ");$("lwarn").hidden=!w.length;for(const e of[$("ltxt"),$("lpl"),$("lcopy"),document.querySelector("label[for=ltxt]")])e.hidden=!!r.none;$("ltxt").value=r.de||"";$("lpl").textContent=r.pl||""};
 $("lcopy").onclick=async()=>{const t=$("ltxt");let ok=false;try{await navigator.clipboard.writeText(t.value);ok=true}catch(e){t.select();try{ok=document.execCommand("copy")}catch(x){}}
@@ -951,7 +1053,7 @@ const sugNew=()=>S.sug.filter(x=>x.x&&!x.s);
 function sugMsg(c,t){$("sgi").replaceChildren(t?el("div","msg "+c,t):"")}
 function sugList(){const L=S.sug.filter(x=>x.x);$("sgl").replaceChildren(...L.slice().reverse().map(x=>{const r=el("div","sug"),p=el("p","",x.x),b=el("button","","Usuń");p.append(el("small","",new Date(x.i).toLocaleDateString("pl-PL")+(x.s?", przekazana":", jeszcze nieprzekazana")));b.onclick=()=>{if(!confirm("Usunąć tę sugestię?"))return;x.x="";save();sugList()};r.append(p,b);return r}))}
 function sugAdd(){const x=$("sgt").value.trim();if(!x)return false;S.sug.push({i:Math.max(Date.now(),(S.sug.length?S.sug[S.sug.length-1].i:0)+1),x:x.slice(0,1000),s:0});$("sgt").value="";save();sugList();return true}
-function sugText(L){return"Sugestie do programu Karta pracy (wersja 2.0, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
+function sugText(L){return"Sugestie do programu Karta pracy (wersja 2.1, "+(matchMedia("(pointer:coarse)").matches?"telefon":"komputer")+")\n\n"+L.map(x=>"- "+new Date(x.i).toLocaleDateString("pl-PL")+": "+x.x).join("\n")}
 function sugPick(){sugAdd();const L=sugNew();if(L.length)return L;sugMsg("warn","Nie ma nowych sugestii do przekazania. Najpierw napisz sugestię.");return null}
 function sugDone(L,t){L.forEach(x=>x.s=Date.now());save();sugList();sugMsg("ok",t)}
 $("sga").onclick=()=>sugAdd()?sugMsg("ok","Zapisane. Kliknij „Wyślij do Marka”, żeby Marek to zobaczył."):sugMsg("warn","Najpierw napisz sugestię.");
@@ -975,6 +1077,7 @@ $("bsave").onclick=async()=>{const d=new Date(),nm="karta-pracy-kopia-"+d.getFul
 $("bload").onclick=()=>$("file").click();
 function merge(o){let n=0;for(const k in o.days)if(!S.days[k]||o.days[k].t>S.days[k].t){S.days[k]=o.days[k];n++}
  for(const k in o.months)if(!S.months[k]||o.months[k].t>S.months[k].t)S.months[k]=o.months[k];
+ n+=caseMerge(o.cs);
  if(o.t>S.t||(!S.name&&!S.rate)){S.name=o.name;S.rate=o.rate;DF.forEach(f=>S[f]=o[f]||S[f]);S.t=o.t}else DF.forEach(f=>S[f]=S[f]||o[f]);S.start=o.start||S.start;S.mail=S.mail||o.mail;if(o.fi&&(!S.fi||o.fi.t>S.fi.t))S.fi=o.fi;wyc.merge(o.wy);
  for(const x of o.sug){const y=S.sug.find(z=>z.i===x.i);if(!y)S.sug.push(x);else{if(!x.x)y.x="";y.s=Math.max(y.s,x.s)}}S.sug.sort((a,b)=>a.i-b.i);return n}
 $("file").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
